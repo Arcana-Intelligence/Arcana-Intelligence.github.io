@@ -1,0 +1,2021 @@
+/* ==========================================================================
+   Arcana Intelligence
+   One hue in many depths, one diagonal, one deck of cards.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette */
+  --paper: #f4f2f1;
+  --ink: #1b163b;
+  --violet: #7a67a7;
+  --silver: #c6c3cf;
+  --black: #0b0b0f;
+
+  /* The same hue, taken up and down: the night-sky scale */
+  --lilac: #b8acdc;
+  --mist: #e7e3ee;
+  --royal: #2e2586;
+  --dusk: #231b69;
+  --midnight: #110e27;
+  --em-ink: #221a5e;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Jost", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+
+  /* The one angle used everywhere: 14 degrees off vertical */
+  --skew: -14deg;
+  --lean: 0.2493;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* fine print grain, laid over the dark grounds */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --gutter: clamp(20px, 5vw, 76px);
+  --wrap: 1320px;
+  --bar-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg {
+  display: block;
+}
+.sprite {
+  position: absolute;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  transition: top 0.2s;
+}
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Small type
+   -------------------------------------------------------------------------- */
+.kicker {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* Section label: a parallelogram plate */
+.plate {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 22px 7px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.plate i {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+.plate--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(40px, 5.6vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+/* Buttons share the plate's lean: 13px over a 52px height */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 30px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  isolation: isolate;
+}
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(13px 0, 100% 0, calc(100% - 13px) 100%, 0 100%);
+}
+.btn::before {
+  background: currentColor;
+}
+.btn::after {
+  inset: 1.5px;
+  background: var(--btn-bg, var(--dusk));
+  clip-path: polygon(12.6px 0, 100% 0, calc(100% - 12.6px) 100%, 0 100%);
+  transition: opacity 0.25s var(--ease-out);
+}
+.btn span {
+  transition: transform 0.25s var(--ease-out);
+}
+.btn:hover span {
+  transform: translateX(4px);
+}
+.btn:hover::after {
+  opacity: 0;
+}
+.btn:hover span {
+  color: var(--btn-bg, var(--dusk));
+}
+.btn--solid::after {
+  opacity: 0;
+}
+.btn--solid span {
+  color: var(--btn-bg, var(--dusk));
+}
+.btn--solid:hover::after {
+  opacity: 1;
+}
+.btn--solid:hover span {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky bar
+   -------------------------------------------------------------------------- */
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-inline: var(--gutter);
+  background: rgba(244, 242, 241, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(27, 22, 59, 0.1);
+  transform: translateY(-101%);
+  transition: transform 0.45s var(--ease-out);
+}
+.bar.is-on {
+  transform: none;
+}
+.bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bar__mark {
+  width: 16px;
+  height: 16px;
+  color: var(--em-ink);
+}
+.bar__links {
+  display: flex;
+  gap: 4px;
+}
+.bar__links a {
+  position: relative;
+  display: block;
+  padding: 7px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  isolation: isolate;
+  transition: color 0.2s;
+}
+.bar__links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: skewX(var(--skew)) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.bar__links a.is-on,
+.bar__links a:hover {
+  color: var(--paper);
+}
+.bar__links a.is-on::before,
+.bar__links a:hover::before {
+  transform: skewX(var(--skew)) scaleX(1);
+}
+
+.moon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--violet);
+  white-space: nowrap;
+}
+.moon svg {
+  width: 22px;
+  height: 22px;
+}
+.moon__disc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.moon__lit {
+  fill: var(--ink);
+}
+.moon span {
+  min-width: 9.5em;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   Two identical layers, night below and paper above. The paper layer is
+   clipped to everything right of one leaning line, so whatever crosses the
+   line - emblem, wordmark, type - changes sides.
+   -------------------------------------------------------------------------- */
+.hero {
+  --hero-h: max(100svh, 660px);
+  --em-h: min(58svh, 560px, 44vw);
+  --em-top: max(12svh, 88px);
+  --em-x: 61%;
+  /* where the line meets the bottom edge, derived so it runs through the emblem's centre */
+  --cut0: calc(var(--em-x) - (var(--hero-h) - var(--em-top) - var(--em-h) / 2) * var(--lean));
+  --shift: 0px;
+  --cut: calc(var(--cut0) + var(--shift));
+
+  position: relative;
+  height: var(--hero-h);
+  overflow: hidden;
+  background: var(--dusk);
+}
+.hero__layer {
+  position: absolute;
+  inset: 0;
+}
+.hero__layer--night {
+  background:
+    var(--grain),
+    radial-gradient(90% 70% at 18% 0%, rgba(74, 60, 190, 0.55), transparent 70%),
+    linear-gradient(176deg, #33298f 0%, var(--dusk) 44%, #18132f 100%);
+  color: var(--paper);
+  --em-orbit: var(--lilac);
+  --em-moon: var(--silver);
+  --btn-bg: var(--dusk);
+}
+.hero__layer--paper {
+  background: var(--paper);
+  color: var(--em-ink);
+  --em-orbit: var(--violet);
+  --em-moon: #a9a5ba;
+  --btn-bg: var(--paper);
+  clip-path: polygon(
+    calc(var(--cut) + var(--hero-h) * var(--lean)) 0,
+    100% 0,
+    100% 100%,
+    var(--cut) 100%
+  );
+}
+.hero__layer--paper .hero__lede em {
+  color: var(--violet);
+}
+
+/* A hairline riding just inside the night side of the cut */
+.hero__rule {
+  position: absolute;
+  left: calc(var(--cut) - 20px);
+  bottom: 0;
+  width: 1px;
+  height: calc(var(--hero-h) * 1.0306);
+  background: linear-gradient(to top, transparent, var(--lilac) 18%, var(--lilac) 82%, transparent);
+  opacity: 0.4;
+  transform-origin: bottom left;
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+html:not(.js) .hero__rule {
+  display: none;
+}
+
+/* The sky behind everything: a scatter of stars and one slow wheel that
+   carries the twenty-two numerals and the eight moons. It is centred on the
+   emblem and, like everything else here, changes sides at the cut. */
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--lilac);
+}
+.hero__layer--paper .hero__stars {
+  color: var(--violet);
+  opacity: 0.5;
+}
+/* the dial fades out before it reaches the navigation and the copy */
+.hero__dial {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 23%), linear-gradient(to right, transparent 27%, #000 43%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 23%), linear-gradient(to right, transparent 27%, #000 43%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.hero__wheel {
+  --wheel: calc(var(--em-h) * 1.92);
+  position: absolute;
+  left: calc(var(--em-x) - var(--wheel) / 2);
+  top: calc(var(--em-top) + var(--em-h) / 2 - var(--wheel) / 2);
+  width: var(--wheel);
+  height: var(--wheel);
+  color: var(--lilac);
+  opacity: 0.5;
+  will-change: transform;
+}
+.hero__layer--paper .hero__wheel {
+  color: var(--em-ink);
+  opacity: 0.34;
+}
+.hero__wheel > div,
+.hero__wheel svg {
+  width: 100%;
+  height: 100%;
+}
+.hero__wheel svg {
+  animation: spin 320s linear infinite;
+}
+.js .hero__wheel > div {
+  animation: wheel-in 2.6s var(--ease-out) 0.15s backwards;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wheel-in {
+  from {
+    opacity: 0;
+    transform: rotate(-80deg) scale(0.82);
+  }
+}
+
+.hero__side {
+  position: absolute;
+  right: calc(var(--gutter) * 0.36);
+  top: calc(var(--em-top) + var(--em-h) / 2);
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+.hero__side i {
+  margin-top: 1.4em;
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.hero__nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+}
+.hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hero__brand svg {
+  width: 17px;
+  height: 17px;
+}
+.hero__nav ul {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 40px);
+}
+.hero__nav ul a {
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 0;
+}
+.hero__nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.hero__nav ul a:hover::after {
+  transform: scaleX(1);
+}
+
+.hero__copy {
+  position: absolute;
+  left: var(--gutter);
+  top: max(24svh, 170px);
+  width: min(420px, 36vw);
+}
+.hero__copy .kicker {
+  white-space: nowrap;
+}
+.hero__lede {
+  margin-top: 22px;
+  font-family: var(--serif);
+  max-width: 14.5em;
+  text-wrap: balance;
+  font-size: clamp(22px, 2.15vw, 31px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+}
+.hero__lede em {
+  font-style: italic;
+  color: var(--lilac);
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin-top: 36px;
+}
+
+.hero__emblem {
+  position: absolute;
+  top: var(--em-top);
+  left: calc(var(--em-x) - var(--em-h) * 0.3667);
+  height: var(--em-h);
+  width: calc(var(--em-h) * 0.7333);
+  overflow: visible;
+  will-change: transform;
+}
+
+.hero__word {
+  position: absolute;
+  left: calc(var(--gutter) - 0.04em);
+  right: var(--gutter);
+  bottom: max(3.4svh, 22px);
+  font-family: var(--serif);
+  font-weight: 500;
+  /* the line is about 8.3em wide: size it to span gutter to gutter */
+  font-size: clamp(40px, calc((100vw - 2 * var(--gutter)) / 8.36), 264px);
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+}
+
+/* Entrance: everything rides in along the slant, once */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--rise, 36px) * var(--lean) * -1), var(--rise, 36px));
+  }
+}
+.js .hero__word,
+.js .hero__emblem,
+.js .hero__copy > *,
+.js .hero__side,
+.js .hero__nav {
+  animation: rise 0.9s var(--ease-out) backwards;
+}
+.js .hero__side {
+  --rise: 0px;
+  animation-delay: 1.1s;
+}
+/* once main.js has split the wordmark, its letters arrive one by one */
+.js .hero__word.is-split {
+  animation: none;
+}
+.hero__word .ch {
+  display: inline-block;
+  animation: letter 1s var(--ease-out) backwards;
+  animation-delay: calc(0.2s + var(--c) * 34ms);
+}
+@keyframes letter {
+  from {
+    opacity: 0;
+    transform: translate(-0.14em, 0.56em) skewX(-14deg);
+  }
+}
+.js .hero__nav {
+  --rise: -16px;
+  animation-delay: 0.5s;
+}
+.js .hero__emblem {
+  --rise: 28px;
+  animation-delay: 0.25s;
+}
+.js .hero__word {
+  --rise: 60px;
+  animation-delay: 0.1s;
+}
+.js .hero__copy > :nth-child(1) {
+  animation-delay: 0.45s;
+}
+.js .hero__copy > :nth-child(2) {
+  animation-delay: 0.53s;
+}
+.js .hero__copy > :nth-child(3) {
+  animation-delay: 0.61s;
+}
+
+/* --------------------------------------------------------------------------
+   Ticker
+   -------------------------------------------------------------------------- */
+.ticker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  overflow: hidden;
+  background: var(--grain), var(--midnight);
+  color: var(--paper);
+}
+.ticker__track {
+  display: flex;
+  flex: none;
+  animation: ticker 60s linear infinite;
+}
+html:not(.js) .ticker__track {
+  animation: none;
+}
+.ticker__set {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.ticker__set span {
+  padding-inline: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker__set span:nth-of-type(even) {
+  color: var(--lilac);
+}
+.ticker__set svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--violet);
+}
+@keyframes ticker {
+  to {
+    transform: translateX(calc(-100% / var(--copies, 1)));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bands
+   -------------------------------------------------------------------------- */
+.band {
+  position: relative;
+  padding-block: clamp(92px, 12vw, 172px);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Each band carries one wedge, cut at the same lean as the hero */
+.band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wedge-x, 64%);
+  width: 100vw;
+  z-index: -1;
+  background: var(--wedge, transparent);
+  transform: skewX(var(--skew));
+  transform-origin: bottom left;
+}
+.band--paper {
+  background: var(--paper);
+  color: var(--ink);
+  --wedge: linear-gradient(to bottom, #ebe7f1, rgba(235, 231, 241, 0.35));
+}
+.band--royal {
+  background:
+    var(--grain),
+    radial-gradient(70% 60% at 85% 0%, rgba(96, 80, 214, 0.5), transparent 70%),
+    linear-gradient(176deg, #3a2fa6 0%, var(--royal) 46%, #251c74 100%);
+  color: var(--paper);
+  --wedge: linear-gradient(to bottom, rgba(27, 22, 59, 0.5), rgba(27, 22, 59, 0.08));
+  --em-orbit: var(--lilac);
+}
+.band--night {
+  background: var(--grain), linear-gradient(176deg, #1c1650 0%, #17122f 60%, var(--midnight) 100%);
+  color: var(--paper);
+  --wedge: linear-gradient(to bottom, rgba(51, 41, 143, 0.9), rgba(51, 41, 143, 0.12));
+  --em-orbit: var(--lilac);
+}
+
+/* Scroll reveal, along the slant */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate(-7px, 28px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Manifesto: three lines, then the whole deck
+   -------------------------------------------------------------------------- */
+.manifesto {
+  --wedge-x: 76%;
+  padding-bottom: 0;
+}
+.manifesto__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  column-gap: 40px;
+}
+.manifesto__grid .plate {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.shout {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: clamp(30px, 3.4vw, 48px);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(46px, 8.2vw, 136px);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+}
+/* the lines step down along the lean */
+.shout span {
+  display: block;
+  margin-left: calc(var(--s) * 0.6em);
+  white-space: nowrap;
+}
+.shout em {
+  font-weight: 400;
+  color: var(--violet);
+}
+.manifesto__body {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  padding-bottom: 0.9em;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.56;
+}
+.manifesto__body p + p {
+  margin-top: 0.9em;
+}
+.manifesto__body strong {
+  font-weight: 600;
+}
+
+/* The draw. A wheel of cards turns along the foot of the band; three of
+   them come out, land at three angles, and a word takes the stage in front.
+   Whatever part of the word a card covers is printed on the card instead. */
+.deal {
+  position: relative;
+  margin-top: clamp(64px, 8vw, 120px);
+}
+.deal__nav {
+  display: none;
+}
+.js .deal__nav {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.deal__tabs {
+  display: flex;
+  gap: clamp(18px, 3vw, 46px);
+}
+.deal__tab,
+.deal__pause {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.deal__tab {
+  position: relative;
+  display: flex;
+  gap: 0.9em;
+  padding-bottom: 12px;
+  opacity: 0.42;
+  transition: opacity 0.3s;
+}
+.deal__tab i {
+  font-style: normal;
+  color: var(--violet);
+}
+.deal__tab:hover,
+.deal__tab[aria-current="true"] {
+  opacity: 1;
+}
+/* the track under each tab, and the time left on the one in play */
+.deal__tab::before,
+.deal__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.3em;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.16;
+}
+.deal__tab::after {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.deal__tab[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+.deal__tab.is-run::after {
+  animation: deal-run var(--dwell, 5s) linear both;
+}
+@keyframes deal-run {
+  from {
+    transform: scaleX(0);
+  }
+}
+.deal__pause {
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.deal__pause:hover {
+  opacity: 1;
+}
+
+/* without JavaScript: three plain entries */
+.deal__stage {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+  padding-bottom: clamp(72px, 9vw, 120px);
+  display: grid;
+  gap: 44px;
+}
+.deal__word {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.deal__text {
+  max-width: 50ch;
+  margin-top: 14px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+}
+.deal__cards {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--violet);
+}
+
+/* with it: a stage */
+.js .deal__stage {
+  --H: clamp(560px, min(56vw, 100vh - 124px), 860px);
+  --W: 100vw;
+  --chh: calc(var(--H) * 0.42);
+  --cw: calc(var(--chh) * 0.7);
+  --th: calc(var(--chh) * 0.17);
+  --cy: calc(var(--H) * 0.365);
+  --spread: 1;
+  position: relative;
+  display: block;
+  width: auto;
+  height: var(--H);
+  margin: 0;
+  padding: 0;
+}
+.js .deal__set {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.js .deal__word {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cy) - var(--chh) * 0.07);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: calc(clamp(42px, 8.8vw, 146px) * var(--fs, 1));
+  text-align: center;
+  white-space: nowrap;
+}
+.js .deal__word span {
+  display: block;
+  position: relative;
+}
+/* two lines step apart along the lean */
+.js .deal__word span:first-child:not(:only-child) {
+  left: -0.34em;
+}
+.js .deal__word span:last-child:not(:only-child) {
+  left: 0.34em;
+}
+/* the word waits in outline, and is inked in when its cards land */
+.js .deal__set > .deal__word {
+  color: var(--paper);
+  -webkit-text-stroke: 2px #b4b0c2;
+  paint-order: stroke fill;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    color 0.35s,
+    -webkit-text-stroke-color 0.35s;
+}
+.js .deal__set.is-up > .deal__word {
+  opacity: 1;
+  transition: opacity 0.5s 0.2s;
+}
+.js .deal__set.is-on > .deal__word {
+  opacity: 1;
+  color: var(--ink);
+  -webkit-text-stroke-color: transparent;
+  transition:
+    opacity 0.4s,
+    color 0.7s 0.4s,
+    -webkit-text-stroke-color 0.7s 0.4s;
+}
+.js .deal__text {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cy) + var(--chh) * 0.73);
+  width: min(50ch, 100% - 2 * var(--gutter));
+  max-width: none;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.js .deal__set.is-on .deal__text {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.7s 0.55s,
+    transform 0.9s var(--ease-out) 0.55s;
+}
+.js .deal__cards {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A dealt card: a field of colour and a paper label, like a swatch. It rests
+   below the wheel and flies to (--x, --y, --r) when its set is on. */
+.chip {
+  --tx: calc(var(--x) * var(--cw) * 0.45 * var(--spread));
+  --ty: calc(var(--H) * 0.92);
+  --tr: calc(var(--r) * -1.6);
+  position: absolute;
+  left: calc(50% - var(--cw) / 2);
+  top: calc(var(--cy) - var(--chh) / 2);
+  width: var(--cw);
+  height: var(--chh);
+  overflow: hidden;
+  border-radius: calc(var(--cw) * 0.05);
+  background: var(--c);
+  color: var(--on);
+  box-shadow: 0 26px 46px -26px rgba(11, 11, 15, 0.6);
+  transform: translate(var(--tx), var(--ty)) rotate(var(--tr));
+}
+.chip,
+.chip__lens {
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.84, 0.3);
+  transition-delay: calc((2 - var(--k)) * 60ms);
+}
+.deal__set.is-on .chip {
+  --tx: calc(var(--x) * var(--cw) * var(--spread));
+  --ty: calc(var(--y) * var(--chh));
+  --tr: var(--r);
+}
+.deal__set.is-on .chip,
+.deal__set.is-on .chip__lens {
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--k) * 120ms);
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: 4.5%;
+  bottom: calc(var(--th) + 4.5%);
+  border: 1px solid currentColor;
+  border-radius: calc(var(--cw) * 0.03);
+  opacity: 0.26;
+  pointer-events: none;
+}
+/* The lens undoes the card's own movement, so what it holds stays where the
+   stage put it: the same word, in the card's colours. */
+.chip__lens {
+  position: absolute;
+  left: calc(var(--cw) / 2 - var(--W) / 2);
+  top: calc(var(--chh) / 2 - var(--cy));
+  width: var(--W);
+  height: var(--H);
+  transform-origin: 50% var(--cy);
+  transform: rotate(calc(var(--tr) * -1)) translate(calc(var(--tx) * -1), calc(var(--ty) * -1));
+}
+.chip__tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--th);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 0.9em;
+  row-gap: 0.28em;
+  padding-inline: 7%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: calc(var(--th) * 0.185);
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip__tag .chip__lens {
+  top: calc(var(--th) - var(--chh) / 2 - var(--cy));
+}
+.chip__tag b,
+.chip__tag span,
+.chip__tag em {
+  position: relative;
+}
+.chip__tag b {
+  grid-row: 1 / span 2;
+  min-width: 1.1em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.7em;
+  letter-spacing: -0.01em;
+}
+.chip__tag span {
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.chip__tag em {
+  font-family: var(--serif);
+  font-size: 1.55em;
+  color: var(--violet);
+}
+
+/* The wheel. main.js keeps a window of cards on a very large circle and
+   renumbers them as it turns, so the deck never runs out. */
+.deal__wheel {
+  --wcw: 120px;
+  --wch: calc(var(--wcw) * 1.42);
+  --R: 2000px;
+  position: absolute;
+  left: 50%;
+  top: calc(100% - var(--wch) * 0.8);
+  z-index: 3;
+  width: 0;
+  height: 0;
+}
+.wcard {
+  position: absolute;
+  left: calc(var(--wcw) / -2);
+  top: 0;
+  width: var(--wcw);
+  height: var(--wch);
+  transform-origin: 50% var(--R);
+}
+.wcard__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 8% / 5.6%;
+  background: var(--c, var(--dusk));
+  color: var(--on, var(--paper));
+  box-shadow: -8px 0 16px -10px rgba(11, 11, 15, 0.7);
+  cursor: pointer;
+  transition:
+    transform 0.5s var(--ease-out),
+    background-color 0.2s,
+    color 0.2s;
+}
+.wcard__face::before {
+  content: "";
+  position: absolute;
+  inset: 5.5%;
+  border: 1px solid currentColor;
+  border-radius: 6% / 4.2%;
+  opacity: 0.3;
+}
+.wcard__face b {
+  position: absolute;
+  left: 14%;
+  top: 9%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(10px, calc(var(--wcw) * 0.13), 17px);
+  line-height: 1;
+}
+.wcard__face svg {
+  position: absolute;
+  left: 26%;
+  top: 34%;
+  width: 12%;
+  transform: translate(-50%, -50%);
+  opacity: 0.6;
+}
+/* the three in play stand proud of the deck */
+.wcard.is-drawn .wcard__face {
+  transform: translateY(calc(var(--wch) * -0.13));
+}
+.wcard.is-active .wcard__face {
+  transform: translateY(calc(var(--wch) * -0.17));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1.5px var(--ink),
+    -8px 0 16px -10px rgba(11, 11, 15, 0.7);
+}
+.wcard__name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--wch) * 0.17 + 10px);
+  padding: 6px 10px 6px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease-out);
+}
+.wcard.is-active .wcard__name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --------------------------------------------------------------------------
+   Principles: a three-card spread
+   -------------------------------------------------------------------------- */
+.spread {
+  --wedge-x: 46%;
+}
+.spread .title {
+  margin-top: 30px;
+}
+.spread__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4.6vw, 76px);
+  margin-top: clamp(56px, 6.5vw, 96px);
+}
+.draw {
+  --rot: calc((var(--i) - 1) * 3.5deg);
+}
+.draw__card {
+  position: relative;
+  width: min(100%, 330px);
+  aspect-ratio: 440 / 600;
+  perspective: 1100px;
+  transform: rotate(var(--rot));
+}
+/* the slab the card lies on */
+.draw__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4.6% / 3.4%;
+  background: var(--midnight);
+  opacity: 0.5;
+  transform: translate(14px, 16px);
+}
+.draw__flip {
+  --turn: 0deg;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--turn)));
+  transition: transform 1.2s var(--ease-out);
+  transition-delay: calc(var(--i) * 190ms);
+}
+.js .draw:not(.is-in) .draw__flip {
+  --turn: 180deg;
+}
+/* after the deal the card follows the pointer without lag */
+.draw.is-live .draw__flip {
+  transition: transform 0.18s linear;
+  transition-delay: 0s;
+}
+.draw__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4.6% / 3.4%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.draw__face svg {
+  width: 100%;
+  height: 100%;
+}
+.draw__face--front {
+  background: var(--paper);
+  color: var(--em-ink);
+  --em-orbit: var(--violet);
+  --em-paper: var(--paper);
+}
+.draw__face--back {
+  background: var(--midnight);
+  color: var(--lilac);
+  --em-orbit: var(--violet);
+  transform: rotateY(180deg);
+}
+.draw__sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(122, 103, 167, 0.42), transparent 58%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.draw__card:hover .draw__sheen {
+  opacity: 1;
+}
+.draw__text {
+  margin-top: clamp(34px, 3.6vw, 50px);
+}
+.draw__arcana {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+.draw__arcana i {
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.draw h3 {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.3vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.016em;
+}
+.draw__text > p:last-child {
+  margin-top: 14px;
+  max-width: 31ch;
+  font-size: 17px;
+  color: rgba(244, 242, 241, 0.86);
+}
+
+/* --------------------------------------------------------------------------
+   The Arcana: the portal as a command menu
+   -------------------------------------------------------------------------- */
+.arcana {
+  --wedge-x: 58%;
+}
+/* the numeral of the card in hand, very large, behind the list */
+.menu-wrap {
+  position: relative;
+  min-width: 0;
+}
+.arcana__ghost {
+  position: absolute;
+  right: -3%;
+  top: calc(50% - 0.43em);
+  z-index: -1;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(260px, 44vw, 700px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(184, 172, 220, 0.24);
+  pointer-events: none;
+  user-select: none;
+}
+.arcana__ghost.is-swap {
+  animation: ghost-in 0.7s var(--ease-out);
+}
+@keyframes ghost-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+.arcana__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 330px);
+  column-gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+}
+.arcana__head {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(44px, 5.5vw, 78px);
+}
+.arcana__head .title {
+  margin-top: 30px;
+}
+.arcana__lede {
+  max-width: 44ch;
+  margin-top: 22px;
+  font-size: clamp(18px, 1.45vw, 21px);
+  color: rgba(244, 242, 241, 0.82);
+}
+
+.menu {
+  --step: clamp(10px, 2vw, 29px);
+  padding-right: 30px;
+}
+.menu__row {
+  /* lower rows sit further left, so the list itself leans */
+  margin-left: calc((var(--n) - 1 - var(--i)) * var(--step));
+  border-top: 1px solid rgba(184, 172, 220, 0.26);
+}
+.menu__row:last-child {
+  border-bottom: 1px solid rgba(184, 172, 220, 0.26);
+}
+.menu__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(48px, 5.4vw, 82px) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 4px;
+  width: 100%;
+  padding: clamp(13px, 1.3vw, 18px) 26px clamp(13px, 1.3vw, 17px) 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  transition: color 0.18s;
+}
+/* the highlight plate */
+.menu__item::before {
+  content: "";
+  position: absolute;
+  inset: -1px -14px -1px -6px;
+  z-index: -1;
+  background: var(--paper);
+  transform: skewX(var(--skew)) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.34s var(--ease-out);
+}
+/* and its trailing shadow, in violet */
+.menu__item::after {
+  content: "";
+  position: absolute;
+  inset: -1px -24px -1px auto;
+  width: 10px;
+  z-index: -1;
+  background: var(--violet);
+  transform: skewX(var(--skew)) scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ease-out) 0.08s;
+}
+.menu__row.is-active .menu__item {
+  color: var(--ink);
+}
+.menu__row.is-active .menu__item::before {
+  transform: skewX(var(--skew)) scaleX(1);
+}
+.menu__row.is-active .menu__item::after {
+  transform: skewX(var(--skew)) scaleY(1);
+}
+.menu__item:focus-visible {
+  outline-offset: 2px;
+}
+
+.menu__num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(18px, 1.7vw, 25px);
+  color: var(--lilac);
+  transition: color 0.18s;
+}
+.menu__row.is-active .menu__num {
+  color: var(--violet);
+}
+.menu__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(33px, 4.2vw, 63px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform 0.34s var(--ease-out);
+}
+.menu__row.is-active .menu__title {
+  transform: translateX(10px);
+}
+/* Sealed rows are drawn in outline. The stroke is painted first and the fill
+   (the colour of whatever is behind) on top, which hides the contour overlaps
+   a variable font leaves inside its glyphs. */
+.menu__row--sealed .menu__title {
+  font-style: italic;
+  color: #1c1644;
+  -webkit-text-stroke: 2px var(--lilac);
+  paint-order: stroke fill;
+  transition:
+    transform 0.34s var(--ease-out),
+    color 0.18s;
+}
+.menu__row--sealed.is-active .menu__title {
+  color: var(--paper);
+  -webkit-text-stroke-color: var(--ink);
+}
+.menu__meta {
+  grid-column: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-left: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.menu__status {
+  letter-spacing: 0.1em;
+  font-style: italic;
+  font-weight: 600;
+  opacity: 0.62;
+}
+.menu__status::before {
+  content: "/";
+  margin-right: 14px;
+  font-style: normal;
+}
+.menu__row.is-active .menu__meta {
+  transform: translateX(10px);
+}
+.menu__meta {
+  transition: transform 0.34s var(--ease-out);
+}
+
+/* the card stage */
+.stage {
+  position: sticky;
+  top: calc(var(--bar-h) + 32px);
+  padding-top: 6px;
+}
+.stage__deck {
+  position: relative;
+  aspect-ratio: 440 / 600;
+  perspective: 1400px;
+}
+/* an offset slab behind the card */
+.stage__deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4.6% / 3.4%;
+  background: var(--violet);
+  transform: translate(14px, 14px);
+}
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.6% / 3.4%;
+  background: var(--paper);
+  color: var(--em-ink);
+  --em-orbit: var(--violet);
+  --em-paper: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  backface-visibility: hidden;
+}
+.card svg {
+  width: 100%;
+  height: 100%;
+}
+.card--back {
+  background: var(--royal);
+  color: var(--lilac);
+  --em-orbit: var(--violet);
+}
+.card.is-active {
+  opacity: 1;
+  visibility: visible;
+  animation: card-in 0.52s var(--ease-out);
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(-26px) rotateY(-68deg) rotateZ(-3deg);
+  }
+}
+.card__num {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.card__name {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: currentColor;
+}
+.stage__count {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 34px;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--lilac);
+}
+.stage__count b {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--paper);
+}
+.stage__count span {
+  font-size: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Join
+   -------------------------------------------------------------------------- */
+.join {
+  --wedge-x: 24%;
+  --wedge: linear-gradient(to bottom, rgba(235, 231, 241, 0.2), #e9e4f0);
+}
+.join__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  column-gap: clamp(24px, 5vw, 80px);
+}
+.join__zero {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(220px, 36vw, 540px);
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--violet);
+  text-align: center;
+  user-select: none;
+}
+.join__zero {
+  position: relative;
+}
+.join__orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.06em;
+  overflow: visible;
+  transform: translate(-47%, -57%);
+}
+.join__orbit #join-orbit {
+  stroke: var(--violet);
+  stroke-width: 1.2;
+}
+.join__star {
+  fill: var(--ink);
+}
+.join__copy .title {
+  margin-top: 30px;
+  max-width: 14ch;
+}
+.join__body {
+  max-width: 44ch;
+  margin-top: 26px;
+  margin-bottom: 36px;
+  font-size: clamp(18px, 1.45vw, 21px);
+}
+.btn--ink {
+  color: var(--ink);
+  --btn-bg: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.foot {
+  overflow: hidden;
+  background: var(--grain), var(--midnight);
+  color: var(--paper);
+  padding-block: clamp(48px, 6vw, 76px) 0;
+  --em-orbit: var(--lilac);
+  --em-moon: var(--silver);
+}
+.foot__grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px 40px;
+}
+.foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+.foot__brand svg {
+  width: 62px;
+  height: auto;
+  flex: none;
+}
+.foot__brand b {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.foot__brand small {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--lilac);
+}
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.foot__links a:hover {
+  color: var(--lilac);
+}
+.foot__giant {
+  margin: clamp(28px, 4vw, 56px) 0 -0.26em calc(var(--gutter) - 0.04em);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(40px, calc((100vw - 2 * var(--gutter)) / 8.36), 264px);
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+  color: var(--midnight);
+  -webkit-text-stroke: 2.5px rgba(184, 172, 220, 0.4);
+  paint-order: stroke fill;
+  user-select: none;
+}
+.foot__fine {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid rgba(184, 172, 220, 0.22);
+  font-size: 14px;
+  color: rgba(244, 242, 241, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .moon span {
+    display: none;
+  }
+  .hero__nav ul li:not(:last-child) {
+    display: none;
+  }
+
+  .arcana__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    position: static;
+    grid-row: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+  .stage__deck {
+    width: min(52vw, 230px);
+    flex: none;
+  }
+  .stage__count {
+    margin: 0 0 4px;
+  }
+  .menu {
+    --step: 0px;
+  }
+  .menu {
+    padding-right: 16px;
+  }
+  .menu__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-right: 10px;
+  }
+  .menu__title {
+    white-space: normal;
+  }
+  .menu__meta {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    font-size: 11px;
+  }
+  .menu__status::before {
+    margin-right: 12px;
+  }
+
+  .manifesto__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shout span {
+    margin-left: calc(var(--s) * 0.28em);
+  }
+  .manifesto__body {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 46ch;
+    margin-top: 30px;
+    padding-bottom: 0;
+  }
+  .js .deal__stage {
+    --H: clamp(580px, 86vw, 760px);
+    --chh: calc(var(--H) * 0.4);
+    --spread: 0.86;
+  }
+
+  .spread__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+  .draw {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(24px, 6vw, 56px);
+  }
+  .draw__text {
+    margin-top: 0;
+  }
+  .hero__side {
+    display: none;
+  }
+
+  .join__grid {
+    grid-template-columns: 1fr;
+  }
+  .join__zero {
+    text-align: left;
+    font-size: clamp(180px, 52vw, 320px);
+    margin-bottom: 36px;
+  }
+  .foot__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 17px;
+  }
+  .bar {
+    gap: 14px;
+  }
+  .bar__links {
+    gap: 0;
+  }
+  .bar__links a {
+    padding-inline: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .moon {
+    display: none;
+  }
+  .shout {
+    font-size: clamp(30px, 10.2vw, 64px);
+  }
+  .shout span {
+    margin-left: calc(var(--s) * 0.24em);
+  }
+  .deal__tabs {
+    gap: 18px;
+  }
+  .deal__tab,
+  .deal__pause {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+  .deal__tab {
+    min-width: 34px;
+    transition:
+      opacity 0.3s,
+      min-width 0.5s var(--ease-out);
+  }
+  .deal__tab[aria-current="true"] {
+    min-width: 84px;
+  }
+  /* the big word already says it; keep the label for screen readers only */
+  .deal__tab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .js .deal__stage {
+    --H: 590px;
+    --chh: calc(var(--H) * 0.39);
+    --cy: calc(var(--H) * 0.37);
+    --spread: 0.58;
+  }
+  .js .deal__word {
+    font-size: calc(12.2vw * var(--fs, 1));
+  }
+  .js .deal__text {
+    top: calc(var(--cy) + var(--chh) * 0.78);
+    font-size: 16px;
+  }
+  .chip__tag {
+    font-size: calc(var(--th) * 0.2);
+    column-gap: 0.6em;
+  }
+  .chip__tag span {
+    letter-spacing: 0.1em;
+  }
+  .bar__brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar__mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Hero stacks: emblem, wordmark, copy. The cut still runs through the emblem. */
+  .hero {
+    --hero-h: max(100svh, 700px);
+    --em-h: min(37svh, 330px);
+    --em-top: 84px;
+    --em-x: 50%;
+  }
+  .hero__nav {
+    height: 68px;
+  }
+  .hero__rule {
+    display: none;
+  }
+  .hero__brand {
+    font-size: 19px;
+  }
+  .hero__word {
+    top: calc(var(--em-top) + var(--em-h) + 18px);
+    bottom: auto;
+    font-size: clamp(40px, 16.4vw, 92px);
+    line-height: 0.9;
+    white-space: normal;
+  }
+  .hero__word > span {
+    display: block;
+  }
+  .hero__wheel {
+    --wheel: calc(var(--em-h) * 2.1);
+  }
+  .hero__dial {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 20%);
+    mask-image: linear-gradient(to bottom, transparent 6%, #000 20%);
+  }
+  .ticker {
+    height: 48px;
+  }
+  .ticker__set span {
+    padding-inline: 20px;
+    font-size: 11px;
+  }
+  .draw {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 34px;
+  }
+  .draw__card {
+    width: min(64vw, 260px);
+  }
+  .hero__copy {
+    top: auto;
+    bottom: 30px;
+    width: auto;
+    right: var(--gutter);
+  }
+  .hero__lede {
+    margin-top: 12px;
+    font-size: 21px;
+    max-width: 24ch;
+  }
+  .hero__cta {
+    margin-top: 20px;
+  }
+  .btn {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 14px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.26em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

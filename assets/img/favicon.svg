@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Arcana Intelligence">
+  <defs><clipPath id="fav-front"><rect x="-180" y="0" width="360" height="70"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#1B163B"/>
+  <g transform="translate(256 262) scale(1.2) translate(-220 -315)" color="#F4F2F1">
+    <g transform="translate(220 303) rotate(-23)"><path d="M-164 0A164 50 0 1 0 164 0A164 50 0 1 0 -164 0ZM-155 1.2A155 45.8 0 1 1 155 -1.2A155 45.8 0 1 1 -155 1.2Z" fill-rule="evenodd" style="fill:#B8ACDC"/></g>
+    <path d="M216 160L222.4 160L344 412.5L304 412.5L203.6 207.5L113.6 412.5L108.4 412.5ZM77 414V411.4C96 410.6 105 405 111 394L116.5 394C119.5 405 127 410.6 147 411.4V414ZM281 414V411.4C290 410.6 294.5 405 296.5 394L335 394C339 405 346.5 410.6 366 411.4V414Z" fill="currentColor"/>
+    <g transform="translate(220 303) rotate(-23)" clip-path="url(#fav-front)"><path d="M-164 0A164 50 0 1 0 164 0A164 50 0 1 0 -164 0ZM-155 1.2A155 45.8 0 1 1 155 -1.2A155 45.8 0 1 1 -155 1.2Z" fill-rule="evenodd" style="fill:#B8ACDC"/></g>
+    <path d="M184 321H257V324.2C243.5 325 238 328.5 236.5 337V454C238 462.5 243.5 466 257 466.8V470H184V466.8C197.5 466 203 462.5 204.5 454V337C203 328.5 197.5 325 184 324.2Z" fill="currentColor"/>
+    <path d="M220 256Q222.29 284.37 247 287Q222.29 289.63 220 318Q217.71 289.63 193 287Q217.71 284.37 220 256Z" fill="currentColor"/>
+    <path d="M220 104Q221.28 124.13 235 126Q221.28 127.87 220 148Q218.72 127.87 205 126Q218.72 124.13 220 104Z" fill="currentColor"/>
+  </g>
+</svg>
