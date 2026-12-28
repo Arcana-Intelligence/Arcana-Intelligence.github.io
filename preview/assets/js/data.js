@@ -18,7 +18,7 @@ window.ARCANA = {
      What we study. `card` is the Major Arcana card of the work that leads the
      direction; it is what comes up in the draw. Leave it null and the card
      stays face down. `tone` picks the colour of a member's card
-     (plum, violet, night or sand).
+     (royal, violet, night or paper).
 
      TODO(Arcana): the four `card` values are placeholders, not decisions.
      ---------------------------------------------------------------------- */
@@ -29,7 +29,7 @@ window.ARCANA = {
       short: "Multimodal",
       blurb: "Understanding and generation across image, video and language.",
       card: 14,
-      tone: "plum",
+      tone: "royal",
     },
     {
       id: "physical",
@@ -53,7 +53,7 @@ window.ARCANA = {
       short: "Science",
       blurb: "Models as instruments for scientific discovery.",
       card: 17,
-      tone: "sand",
+      tone: "paper",
     },
   ],
 

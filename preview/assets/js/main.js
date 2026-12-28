@@ -32,7 +32,7 @@
   };
   const faceSet = (i) => (INLINE ? "" : `${face(i, "sm")} 396w, ${face(i, "md")} 594w, ${face(i)} 880w`);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
-  const fieldOf = (id) => FIELDS.find((f) => f.id === id) || { name: id, short: id, tone: "plum" };
+  const fieldOf = (id) => FIELDS.find((f) => f.id === id) || { name: id, short: id, tone: "royal" };
   const holderOf = (i) => PEOPLE.find((p) => p.card === i);
 
   /* ------------------------------------------------------------------------

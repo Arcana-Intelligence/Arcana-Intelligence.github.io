@@ -1,7 +1,8 @@
 /* ==========================================================================
    Arcana Intelligence
    Flat grounds, hard edges, one lean of 14 degrees, and cards that turn.
-   Purple in three depths against gold; text is only ever paper or ink.
+   One hue in three depths, taken from the card art; text is only ever paper
+   or ink.
    ========================================================================== */
 
 @font-face {
@@ -36,12 +37,10 @@
 
 :root {
   --night: #1c0d42; /* the ground inside every card; the deepest purple */
-  --plum: #4d2f70;
-  --violet: #7a5498;
-  --gold: #c88b00; /* the accent: plates, primary buttons, the thing selected */
-  --sand: #e1b983; /* pale gold */
+  --royal: #3b2bcb; /* the loud one */
+  --violet: #af82e2; /* the ribbon colour in the art; only ever a block, never small text */
   --paper: #f4f2f1;
-  --ink: #2d1c42; /* text on light grounds */
+  --ink: #221a5e; /* text on light grounds, and the frame lines of the cards */
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Songti SC", Georgia, serif;
   --sans: "Jost", "Avenir Next", "Century Gothic", "PingFang SC", "Segoe UI", system-ui, sans-serif;
@@ -172,52 +171,55 @@ mark {
   color: var(--paper);
   --ground: var(--night);
   --line: var(--paper);
-  --note: var(--sand);
-  --plate-bg: var(--gold);
+  --note: var(--paper);
+  --plate-bg: var(--violet);
   --plate-fg: var(--night);
-  --btn-bg: var(--gold);
-  --btn-fg: var(--night);
-  --slab: var(--paper);
-  --card-slab: var(--gold);
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --slab: var(--violet);
+  --card-slab: var(--royal);
 }
-.band--plum {
-  background: var(--plum);
+.drawn {
+  --card-slab: var(--violet);
+}
+.band--royal {
+  background: var(--royal);
   color: var(--paper);
-  --ground: var(--plum);
+  --ground: var(--royal);
   --line: var(--paper);
-  --note: var(--sand);
-  --plate-bg: var(--gold);
-  --plate-fg: var(--night);
-  --btn-bg: var(--gold);
-  --btn-fg: var(--night);
+  --note: var(--paper);
+  --plate-bg: var(--paper);
+  --plate-fg: var(--ink);
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
   --slab: var(--night);
-  --card-slab: var(--gold);
+  --card-slab: var(--night);
 }
 .band--paper {
   background: var(--paper);
   color: var(--ink);
   --ground: var(--paper);
   --line: var(--ink);
-  --note: var(--plum);
+  --note: var(--ink);
   --plate-bg: var(--ink);
   --plate-fg: var(--paper);
-  --btn-bg: var(--night);
+  --btn-bg: var(--ink);
   --btn-fg: var(--paper);
-  --slab: var(--gold);
-  --card-slab: var(--gold);
+  --slab: var(--violet);
+  --card-slab: var(--royal);
 }
-.band--sand {
-  background: var(--sand);
-  color: var(--ink);
-  --ground: var(--sand);
-  --line: var(--ink);
-  --note: var(--ink);
+.band--violet {
+  background: var(--violet);
+  color: var(--night);
+  --ground: var(--violet);
+  --line: var(--night);
+  --note: var(--night);
   --plate-bg: var(--night);
   --plate-fg: var(--paper);
   --btn-bg: var(--night);
   --btn-fg: var(--paper);
-  --slab: var(--plum);
-  --card-slab: var(--plum);
+  --slab: var(--royal);
+  --card-slab: var(--royal);
 }
 
 /* Every band opens the same way: a plate, a title, at most one paragraph. */
@@ -508,7 +510,7 @@ mark {
 .bar__brand svg {
   width: 15px;
   height: 15px;
-  color: var(--gold);
+  color: var(--royal);
 }
 .bar__links {
   display: flex;
@@ -528,7 +530,7 @@ mark {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--sand);
+  background: var(--violet);
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -537,8 +539,11 @@ mark {
 .bar__links a:hover::before {
   transform: none;
 }
+.bar__links a.is-on {
+  color: var(--paper);
+}
 .bar__links a.is-on::before {
-  background: var(--gold);
+  background: var(--ink);
   transform: none;
 }
 .moon {
@@ -562,7 +567,7 @@ mark {
   stroke-width: 1.4;
 }
 .moon__lit {
-  fill: var(--gold);
+  fill: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -592,7 +597,7 @@ mark {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--sand);
+  color: var(--violet);
 }
 
 .hero__nav {
@@ -616,7 +621,7 @@ mark {
 .hero__brand svg {
   width: 16px;
   height: 16px;
-  color: var(--gold);
+  color: var(--violet);
 }
 .hero__nav ul {
   display: flex;
@@ -636,7 +641,7 @@ mark {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--gold);
+  background: var(--violet);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.3s var(--ease-out);
@@ -712,7 +717,6 @@ mark {
 }
 .hero__kicker {
   margin-bottom: 0.9rem;
-  color: var(--sand);
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.22em;
@@ -759,7 +763,7 @@ mark {
   align-items: baseline;
   gap: 0.75em;
   padding: 0.72em 2em 0.62em;
-  background: var(--gold);
+  background: var(--violet);
   color: var(--night);
   translate: -50% 0;
   clip-path: polygon(0.66em 0, 100% 0, calc(100% - 0.66em) 100%, 0 100%);
@@ -819,7 +823,7 @@ mark {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  background: var(--gold);
+  background: var(--violet);
   color: var(--night);
 }
 .ticker__track {
@@ -873,7 +877,7 @@ mark {
 .shout mark {
   padding: 0 0.16em;
   margin: 0 -0.16em;
-  background: var(--gold);
+  background: var(--violet);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -883,7 +887,7 @@ mark {
 }
 .manifesto__card .tcard {
   --w: clamp(210px, 21vw, 300px);
-  --card-slab: var(--plum);
+  --card-slab: var(--royal);
   margin: 0 auto;
 }
 .manifesto__card figcaption {
@@ -914,7 +918,7 @@ mark {
   left: 0;
   width: 72px;
   height: 8px;
-  background: var(--gold);
+  background: var(--royal);
   transform: skewX(var(--skew));
   transform-origin: 0 100%;
 }
@@ -1019,7 +1023,7 @@ mark {
   right: 0;
   bottom: -3px;
   height: 8px;
-  background: var(--gold);
+  background: var(--royal);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
@@ -1045,7 +1049,7 @@ mark {
 }
 .draw__pause:hover,
 .draw__tab:hover {
-  color: var(--plum);
+  color: var(--royal);
 }
 
 .draw__floor {
@@ -1166,14 +1170,14 @@ mark {
 .row:last-child {
   border-bottom: 2px solid var(--violet);
 }
-/* the paper in hand lies on a plum sheet with a gold edge */
+/* the paper in hand lies on a royal sheet with a violet edge */
 .row::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: -2px 0 -2px 0;
-  background: var(--plum);
-  border-left: 10px solid var(--gold);
+  background: var(--royal);
+  border-left: 10px solid var(--violet);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.45s var(--ease-out);
@@ -1194,7 +1198,6 @@ mark {
   -webkit-tap-highlight-color: transparent;
 }
 .row__num {
-  color: var(--sand);
   font: italic 500 1.5rem/1 var(--serif);
 }
 .row__title {
@@ -1205,7 +1208,6 @@ mark {
 .row__meta {
   display: block;
   margin-top: 0.7rem;
-  color: var(--sand);
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -1231,7 +1233,7 @@ mark {
 }
 .row__inner {
   padding: 0 36px 30px calc(30px + 4.4rem);
-  --ground: var(--plum);
+  --ground: var(--royal);
   --slab: var(--night);
 }
 .row__sub {
@@ -1270,7 +1272,6 @@ mark {
   margin-top: 2.4rem;
 }
 .deck__card-name {
-  color: var(--sand);
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1319,7 +1320,7 @@ mark {
   flex: none;
   width: 92px;
   transform: rotate(-7deg);
-  filter: drop-shadow(7px 7px 0 var(--plum));
+  filter: drop-shadow(7px 7px 0 var(--night));
 }
 .note__empty p {
   font: italic 500 1.5rem/1.2 var(--serif);
@@ -1376,7 +1377,7 @@ mark {
   --plate-fg: var(--paper);
   --btn-bg: var(--night);
   --btn-fg: var(--paper);
-  --slab: var(--gold);
+  --slab: var(--violet);
 }
 .court__main {
   /* the right padding keeps the cards clear of the stage's leaning edge */
@@ -1420,7 +1421,7 @@ mark {
   position: absolute;
   inset: 1px;
   border-radius: 4.55% / 3.33%;
-  background: var(--gold);
+  background: var(--royal);
   transform: translate3d(0, 0, -2px);
   transition: transform 0.4s var(--ease-back);
 }
@@ -1474,12 +1475,12 @@ mark {
 }
 .seat--open .seat__label {
   background: var(--night);
-  color: var(--sand);
+  color: var(--paper);
   font: 600 var(--fs-label) / 1 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   box-shadow: none;
-  border: 2px solid var(--sand);
+  border: 2px solid var(--violet);
 }
 
 /* the front: who, where, what, and where to find them */
@@ -1487,35 +1488,35 @@ mark {
   display: flex;
   flex-direction: column;
   padding: 8cqw 7.5cqw 7cqw;
-  background: var(--plum);
+  background: var(--royal);
   color: var(--paper);
-  --pl-bg: var(--gold);
-  --pl-fg: var(--night);
+  --pl-bg: var(--paper);
+  --pl-fg: var(--ink);
   --tag-bg: var(--paper);
   --tag-fg: var(--ink);
 }
 .seat[data-tone="violet"] .seat__front {
   background: var(--violet);
+  color: var(--night);
   --pl-bg: var(--night);
   --pl-fg: var(--paper);
+  --tag-bg: var(--night);
+  --tag-fg: var(--paper);
 }
 .seat[data-tone="night"] .seat__front {
   background: var(--night);
+  --pl-bg: var(--violet);
+  --pl-fg: var(--night);
 }
-.seat[data-tone="sand"] .seat__front {
-  background: var(--sand);
-  color: var(--ink);
-  --pl-bg: var(--night);
-  --pl-fg: var(--paper);
-  --tag-bg: var(--ink);
-  --tag-fg: var(--paper);
-}
+.seat[data-tone="paper"] .seat__front,
 .seat--open .seat__front {
   background: var(--paper);
   color: var(--ink);
   box-shadow: inset 0 0 0 3px var(--ink);
   --pl-bg: var(--ink);
   --pl-fg: var(--paper);
+  --tag-bg: var(--ink);
+  --tag-fg: var(--paper);
 }
 .seat__arcana {
   align-self: flex-start;
@@ -1599,8 +1600,8 @@ mark {
   align-self: flex-start;
   margin-top: auto;
   padding: 0.7em 1.1em 0.62em;
-  background: var(--gold);
-  color: var(--night);
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -1608,7 +1609,7 @@ mark {
   clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
 }
 .seat__claim:hover {
-  background: var(--night);
+  background: var(--royal);
   color: var(--paper);
 }
 
@@ -1630,9 +1631,9 @@ mark {
   background: var(--night);
   color: var(--paper);
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
-  --plate-bg: var(--gold);
+  --plate-bg: var(--violet);
   --plate-fg: var(--night);
-  --card-slab: var(--gold);
+  --card-slab: var(--royal);
 }
 .court__stars {
   display: none;
@@ -1664,7 +1665,6 @@ mark {
 }
 .court__holder {
   margin-top: 0.7rem;
-  color: var(--sand);
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.4;
@@ -1758,7 +1758,7 @@ mark {
   position: relative;
   overflow: clip;
   padding: clamp(56px, 6vw, 88px) 0 0;
-  border-top: 10px solid var(--gold);
+  border-top: 10px solid var(--violet);
 }
 .foot__grid {
   display: grid;
@@ -1770,8 +1770,8 @@ mark {
   display: flex;
   align-items: center;
   gap: 20px;
-  --em-orbit: var(--gold);
-  --em-moon: var(--gold);
+  --em-orbit: var(--violet);
+  --em-moon: var(--violet);
   --em-paper: var(--night);
 }
 .foot__brand svg {
@@ -1786,7 +1786,6 @@ mark {
 .foot__brand small {
   display: block;
   margin-top: 0.5rem;
-  color: var(--sand);
   font: italic 400 1.1rem var(--serif);
 }
 .foot__links {
@@ -1799,12 +1798,12 @@ mark {
   font-weight: 500;
 }
 .foot__links a:hover {
-  color: var(--sand);
+  color: var(--violet);
 }
 .foot__fine {
   grid-column: 1 / -1;
   padding-top: 22px;
-  border-top: 2px solid var(--plum);
+  border-top: 2px solid var(--royal);
   font-size: var(--fs-label);
 }
 .foot__giant {
@@ -1814,7 +1813,7 @@ mark {
   letter-spacing: -0.036em;
   text-align: center;
   white-space: nowrap;
-  color: var(--plum);
+  color: var(--royal);
   user-select: none;
 }
 
@@ -1881,7 +1880,7 @@ mark {
   transition-delay: 0.3s;
 }
 .drawn__num {
-  color: var(--gold);
+  color: var(--violet);
   font: italic 500 clamp(2rem, 3.6vw, 3rem) / 1 var(--serif);
 }
 .drawn__name {
@@ -1901,7 +1900,6 @@ mark {
 }
 .drawn__holder {
   margin-top: 1rem;
-  color: var(--sand);
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1926,7 +1924,7 @@ mark {
   display: none;
   padding: 0.78em 1.7em 0.7em;
   border: 0;
-  background: var(--gold);
+  background: var(--violet);
   color: var(--night);
   font: 600 var(--fs-label) / 1 var(--sans);
   letter-spacing: 0.18em;
@@ -1942,7 +1940,7 @@ mark {
   flex-direction: column;
   justify-content: center;
   padding: 80px var(--gutter) 40px;
-  background: var(--plum);
+  background: var(--royal);
   color: var(--paper);
   clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
   transition: clip-path 0.55s var(--ease-out);
@@ -1966,7 +1964,6 @@ mark {
 }
 .menu li:last-child a {
   margin-top: 0.6em;
-  color: var(--sand);
   font: 600 1rem/1 var(--sans);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2116,7 +2113,7 @@ mark {
     align-self: flex-start;
     margin-bottom: -6px;
     padding: 0.72em 1.7em 0.66em;
-    background: var(--gold);
+    background: var(--violet);
     color: var(--night);
     font: 600 var(--fs-label) / 1 var(--sans);
     letter-spacing: 0.16em;
