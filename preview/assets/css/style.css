@@ -1,7 +1,7 @@
 /* ==========================================================================
    Arcana Intelligence
-   One hue in four depths, taken from the card art. One lean, 14 degrees.
-   Flat colour, hard slabs, and cards that turn.
+   Flat grounds, hard edges, one lean of 14 degrees, and cards that turn.
+   Purple in three depths against gold; text is only ever paper or ink.
    ========================================================================== */
 
 @font-face {
@@ -33,17 +33,23 @@
   font-display: swap;
 }
 
+
 :root {
-  /* The palette is sampled from the cards, so a card can lie on any ground. */
-  --night: #1c0d42; /* the ground inside every card */
-  --abyss: #120830;
-  --royal: #3b2bcb; /* the loud one */
-  --violet: #af82e2; /* the ribbon colour in the art */
-  --paper: #f4f2f1; /* the card stock */
-  --ink: #221a5e; /* the frame lines */
+  --night: #1c0d42; /* the ground inside every card; the deepest purple */
+  --plum: #4d2f70;
+  --violet: #7a5498;
+  --gold: #c88b00; /* the accent: plates, primary buttons, the thing selected */
+  --sand: #e1b983; /* pale gold */
+  --paper: #f4f2f1;
+  --ink: #2d1c42; /* text on light grounds */
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Songti SC", Georgia, serif;
   --sans: "Jost", "Avenir Next", "Century Gothic", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+
+  /* three sizes of text, and nothing smaller than the label */
+  --fs-title: clamp(2.3rem, 4.5vw, 4rem);
+  --fs-body: 1.11rem;
+  --fs-label: 0.8rem;
 
   --skew: -14deg;
   --lean: 0.2493; /* tan(14deg) */
@@ -52,10 +58,8 @@
   --ease-back: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   --gutter: clamp(20px, 5vw, 76px);
-  --wrap: 1320px;
+  --wrap: 1280px;
   --bar-h: 60px;
-
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *,
@@ -66,7 +70,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--bar-h) + 8px);
+  scroll-padding-top: var(--bar-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -77,7 +81,7 @@ body {
   color: var(--paper);
   font-family: var(--sans);
   font-size: 18px;
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -111,6 +115,10 @@ img {
 img {
   max-width: 100%;
 }
+mark {
+  background: none;
+  color: inherit;
+}
 .sprite {
   position: absolute;
 }
@@ -119,7 +127,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -149,52 +157,122 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   Shared pieces: plate, headings, button, card
+   Bands. Every section is one flat colour and ends on a straight edge.
+   A band sets the colours its plate, buttons and card slabs use.
    -------------------------------------------------------------------------- */
-
-/* A parallelogram label. Its slope is the page's one angle. */
-.plate {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  padding: 0.74em 1.8em 0.7em;
-  background: var(--ink);
-  color: var(--paper);
-  font: 600 0.76rem/1 var(--sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  clip-path: polygon(0.61em 0, 100% 0, calc(100% - 0.61em) 100%, 0 100%);
+.band {
+  position: relative;
+  padding: clamp(84px, 9vw, 136px) 0;
 }
-.plate--paper {
-  background: var(--paper);
-  color: var(--ink);
-}
-.plate--violet {
-  background: var(--violet);
-  color: var(--night);
-}
-.plate--night {
+.band--night,
+.hero,
+.drawn,
+.foot {
   background: var(--night);
   color: var(--paper);
+  --ground: var(--night);
+  --line: var(--paper);
+  --note: var(--sand);
+  --plate-bg: var(--gold);
+  --plate-fg: var(--night);
+  --btn-bg: var(--gold);
+  --btn-fg: var(--night);
+  --slab: var(--paper);
+  --card-slab: var(--gold);
+}
+.band--plum {
+  background: var(--plum);
+  color: var(--paper);
+  --ground: var(--plum);
+  --line: var(--paper);
+  --note: var(--sand);
+  --plate-bg: var(--gold);
+  --plate-fg: var(--night);
+  --btn-bg: var(--gold);
+  --btn-fg: var(--night);
+  --slab: var(--night);
+  --card-slab: var(--gold);
+}
+.band--paper {
+  background: var(--paper);
+  color: var(--ink);
+  --ground: var(--paper);
+  --line: var(--ink);
+  --note: var(--plum);
+  --plate-bg: var(--ink);
+  --plate-fg: var(--paper);
+  --btn-bg: var(--night);
+  --btn-fg: var(--paper);
+  --slab: var(--gold);
+  --card-slab: var(--gold);
+}
+.band--sand {
+  background: var(--sand);
+  color: var(--ink);
+  --ground: var(--sand);
+  --line: var(--ink);
+  --note: var(--ink);
+  --plate-bg: var(--night);
+  --plate-fg: var(--paper);
+  --btn-bg: var(--night);
+  --btn-fg: var(--paper);
+  --slab: var(--plum);
+  --card-slab: var(--plum);
 }
 
+/* Every band opens the same way: a plate, a title, at most one paragraph. */
+.plate {
+  display: inline-block;
+  margin-bottom: 1.3rem;
+  padding: 0.72em 1.7em 0.66em;
+  background: var(--plate-bg);
+  color: var(--plate-fg);
+  font: 600 var(--fs-label) / 1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(0.6em 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
+}
 .title {
-  font: 500 clamp(2.7rem, 6vw, 5.6rem) / 0.98 var(--serif);
-  letter-spacing: -0.024em;
+  max-width: 17em;
+  font: 500 var(--fs-title) / 1.04 var(--serif);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .lede {
-  max-width: 33em;
-  margin-top: 1.5rem;
-  font-size: clamp(1.06rem, 1.35vw, 1.28rem);
+  max-width: 32em;
+  margin-top: 1.2rem;
+  font-size: 1.22rem;
   line-height: 1.5;
 }
 .lede b {
   font-weight: 600;
   white-space: nowrap;
 }
+.lights__row,
+.draw__stage,
+.deck__list {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.draw__stage {
+  position: relative;
+}
 
-/* Buttons. The solid one stands on a slab and can be pressed into it. */
+/* Headings arrive once, along the lean. */
+.js [data-rise] {
+  opacity: 0;
+  transform: translate(calc(var(--lean) * -28px), 28px);
+  transition: opacity 0.6s, transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+.js [data-rise].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Button. The solid one stands on a slab and can be pressed into it.
+   -------------------------------------------------------------------------- */
 .btn {
   --k: 13.5px;
   position: relative;
@@ -202,12 +280,12 @@ img {
   display: inline-flex;
   align-items: center;
   height: 54px;
-  padding: 0 32px;
+  padding: 0 30px;
   border: 0;
   background: none;
   color: var(--line);
-  font: 600 0.84rem/1 var(--sans);
-  letter-spacing: 0.17em;
+  font: 600 var(--fs-label) / 1 var(--sans);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -241,7 +319,6 @@ img {
 .btn:active {
   transform: translate(2px, 2px);
 }
-
 .btn--solid {
   color: var(--btn-fg);
 }
@@ -271,7 +348,29 @@ img {
   transform: translate(2px, 2px);
 }
 
-/* A card. `--flip` is 180deg face down and 0 face up; .is-up turns it. */
+.round-btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-back);
+}
+.round-btn:hover {
+  transform: rotate(90deg) scale(1.08);
+}
+.round-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Card. `--flip` is 180deg face down and 0 face up; .is-up turns it.
+   -------------------------------------------------------------------------- */
 .tcard {
   --w: 260px;
   position: relative;
@@ -294,9 +393,40 @@ img {
   position: absolute;
   inset: 0;
   border-radius: 4.55% / 3.33%;
-  background: var(--card-slab, var(--violet));
+  background: var(--card-slab);
   /* --fc narrows the slab while the card is edge-on (set by main.js) */
   transform: translate3d(12px, 12px, -2px) scaleX(var(--fc, 1));
+  animation: slab-down 0.9s var(--ease-out);
+}
+/* when a card turns over, its slab narrows and widens with it; two names so
+   the animation runs again each way */
+.tcard.is-up .tcard__slab {
+  animation-name: slab-up;
+}
+.tcard[data-scrollflip] .tcard__slab {
+  animation: none;
+}
+@keyframes slab-up {
+  0% {
+    scale: 1 1;
+  }
+  13% {
+    scale: 0.03 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+@keyframes slab-down {
+  0% {
+    scale: 1 1;
+  }
+  13% {
+    scale: 0.03 1;
+  }
+  100% {
+    scale: 1 1;
+  }
 }
 .tcard__flip {
   position: absolute;
@@ -332,7 +462,7 @@ img {
 .tcard__sheen {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgb(255 255 255 / 0.55), transparent 46%);
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgb(255 255 255 / 0.5), transparent 46%);
   mix-blend-mode: soft-light;
   opacity: 0;
   transition: opacity 0.3s;
@@ -342,7 +472,7 @@ img {
   opacity: 1;
 }
 .tcard--lg {
-  --w: clamp(230px, 24vw, 350px);
+  --w: clamp(230px, 23vw, 330px);
 }
 
 /* --------------------------------------------------------------------------
@@ -359,6 +489,7 @@ img {
   padding: 0 var(--gutter);
   background: var(--paper);
   color: var(--ink);
+  border-bottom: 3px solid var(--ink);
   transform: translateY(-105%);
   transition: transform 0.45s var(--ease-out);
 }
@@ -377,6 +508,7 @@ img {
 .bar__brand svg {
   width: 15px;
   height: 15px;
+  color: var(--gold);
 }
 .bar__links {
   display: flex;
@@ -386,32 +518,27 @@ img {
   position: relative;
   display: block;
   padding: 11px 16px 10px;
-  font-size: 0.93rem;
+  font-size: 0.94rem;
   font-weight: 500;
   white-space: nowrap;
   isolation: isolate;
-  transition: color 0.2s;
 }
 .bar__links a::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--ink);
+  background: var(--sand);
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.3s var(--ease-out);
 }
 .bar__links a:hover::before {
-  background: var(--violet);
   transform: none;
 }
-.bar__links a.is-on {
-  color: var(--paper);
-}
 .bar__links a.is-on::before {
-  background: var(--ink);
+  background: var(--gold);
   transform: none;
 }
 .moon {
@@ -419,10 +546,9 @@ img {
   align-items: center;
   gap: 9px;
   width: 152px;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--royal);
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 .moon svg {
@@ -436,25 +562,23 @@ img {
   stroke-width: 1.4;
 }
 .moon__lit {
-  fill: var(--ink);
+  fill: var(--gold);
 }
 
 /* --------------------------------------------------------------------------
-   Hero
+   Hero. The ring is sized so the name sits in its opening, clear of the cards.
    -------------------------------------------------------------------------- */
 .hero {
-  --R: 600px; /* ring radius, set by main.js */
-  --cw: 150px; /* card width on the ring */
-  --cy: 41.5%; /* where the wordmark sits */
-  --oy: 40%; /* where the ring is centred */
+  --R: 560px; /* ring radius, set by main.js */
+  --cw: 144px; /* card width on the ring */
+  --oy: 46%; /* where the ring is centred */
+  --cy: 53.5%; /* middle of the opening, where the name goes */
   position: relative;
   height: 100svh;
   min-height: 600px;
   max-height: 1180px;
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(72% 64% at 50% 40%, #4a38de 0%, #3222ad 32%, var(--night) 74%, var(--abyss) 100%);
-  color: var(--paper);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -463,20 +587,12 @@ img {
 .hero.is-drag {
   cursor: grabbing;
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  background: var(--grain);
-  pointer-events: none;
-}
 .hero__stars {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--paper);
+  color: var(--sand);
 }
 
 .hero__nav {
@@ -487,13 +603,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 22px var(--gutter) 56px;
-  /* a little night over the far cards, so the links stay readable */
-  background: linear-gradient(rgb(18 8 48 / 0.92) 0%, rgb(18 8 48 / 0.6) 45%, transparent);
-  pointer-events: none;
-}
-.hero__nav > * {
-  pointer-events: auto;
+  padding: 20px var(--gutter);
 }
 .hero__brand {
   display: flex;
@@ -506,6 +616,7 @@ img {
 .hero__brand svg {
   width: 16px;
   height: 16px;
+  color: var(--gold);
 }
 .hero__nav ul {
   display: flex;
@@ -514,7 +625,7 @@ img {
 .hero__nav li a {
   position: relative;
   padding: 6px 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -524,8 +635,8 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
-  background: var(--violet);
+  height: 3px;
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.3s var(--ease-out);
@@ -534,7 +645,7 @@ img {
   transform: none;
 }
 
-/* The ring. Two copies turn together: the back one shows only card backs
+/* Two copies of the ring turn together: the back one shows only card backs
    (seen once a card has gone round the far side), the front one only faces. */
 .orbit {
   position: absolute;
@@ -545,7 +656,6 @@ img {
 }
 .orbit--back {
   z-index: 1;
-  opacity: 0.82;
 }
 .orbit--front {
   z-index: 3;
@@ -557,7 +667,7 @@ img {
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: translateZ(calc(var(--R) * -0.3)) rotateZ(calc(-8deg + var(--lz, 0deg))) rotateX(calc(-27deg + var(--lx, 0deg)));
+  transform: translateZ(calc(var(--R) * -0.3)) rotateZ(calc(-5deg + var(--lz, 0deg))) rotateX(calc(-27deg + var(--lx, 0deg)));
   transition: transform 0.9s var(--ease-out);
 }
 .orbit__ring {
@@ -594,58 +704,40 @@ img {
   right: 0;
   top: var(--cy);
   transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   pointer-events: none;
 }
+.hero__kicker {
+  margin-bottom: 0.9rem;
+  color: var(--sand);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
 .hero__word {
-  font: 500 min(10.7vw, 20vh) / 0.9 var(--serif);
-  letter-spacing: -0.036em;
+  font: 500 min(6.5vw, 11.6vh) / 0.94 var(--serif);
+  letter-spacing: -0.032em;
   white-space: nowrap;
 }
 .hero__word .ch {
   display: inline-block;
 }
-.hero__kicker {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  margin-bottom: 1.25em;
-  font-size: clamp(0.7rem, 0.95vw, 0.84rem);
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-.hero__below {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  right: 0;
-  top: 100%;
-  padding-top: clamp(14px, 2.2vh, 26px);
-}
 .hero__slogan {
-  font: italic 400 clamp(1.15rem, 1.9vw, 1.72rem) / 1.2 var(--serif);
-  letter-spacing: -0.005em;
+  margin-top: 0.9rem;
+  font: italic 400 clamp(1.2rem, 1.8vw, 1.6rem) / 1.2 var(--serif);
 }
 .hero__cta {
   display: flex;
   justify-content: center;
-  gap: 26px;
-  margin-top: clamp(16px, 2.6vh, 28px);
+  gap: 24px;
+  margin-top: clamp(18px, 2.8vh, 28px);
 }
 .hero__cta > * {
   pointer-events: auto;
-}
-.hero {
-  --ground: var(--royal);
-  --line: var(--paper);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --slab: var(--violet);
-}
-.hero .btn:not(.btn--solid)::after {
-  background: #3524b3;
 }
 
 /* the card passing the front of the ring, named on a plate */
@@ -654,9 +746,9 @@ img {
   position: absolute;
   z-index: 5;
   bottom: 22px;
-  font-size: 0.8rem;
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
@@ -667,8 +759,8 @@ img {
   align-items: baseline;
   gap: 0.75em;
   padding: 0.72em 2em 0.62em;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--gold);
+  color: var(--night);
   translate: -50% 0;
   clip-path: polygon(0.66em 0, 100% 0, calc(100% - 0.66em) 100%, 0 100%);
 }
@@ -676,13 +768,11 @@ img {
   width: 11px;
   height: 11px;
   align-self: center;
-  color: var(--royal);
 }
 .hero__passing b {
   font: italic 500 1.3em/1 var(--serif);
   letter-spacing: 0;
   text-transform: none;
-  color: var(--royal);
 }
 .hero__passing i {
   font-style: normal;
@@ -690,10 +780,7 @@ img {
 }
 .hero__hint {
   right: var(--gutter);
-  padding: 0.72em 1.6em 0.62em;
-  background: var(--night);
-  color: var(--paper);
-  clip-path: polygon(0.66em 0, 100% 0, calc(100% - 0.66em) 100%, 0 100%);
+  bottom: 30px;
 }
 
 /* Entrance. main.js deals the cards; the type follows. */
@@ -708,25 +795,21 @@ img {
   transition-delay: calc(var(--c) * 26ms);
 }
 .js .hero__kicker,
-.js .hero__below,
+.js .hero__slogan,
+.js .hero__cta,
 .js .hero__nav,
 .js .hero__passing,
 .js .hero__hint {
   opacity: 0;
-  transition: opacity 0.8s 0.55s, transform 0.9s 0.55s var(--ease-out);
-}
-.js .hero__below {
-  transform: translateY(14px);
+  transition: opacity 0.8s 0.55s;
 }
 .js .hero.is-in .hero__kicker,
-.js .hero.is-in .hero__below,
+.js .hero.is-in .hero__slogan,
+.js .hero.is-in .hero__cta,
 .js .hero.is-in .hero__nav,
 .js .hero.is-in .hero__passing,
 .js .hero.is-in .hero__hint {
   opacity: 1;
-}
-.js .hero.is-in .hero__below {
-  transform: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -736,7 +819,7 @@ img {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  background: var(--violet);
+  background: var(--gold);
   color: var(--night);
 }
 .ticker__track {
@@ -749,9 +832,9 @@ img {
   align-items: center;
   gap: 2.4rem;
   padding: 15px 1.2rem;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.21em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -767,123 +850,55 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   Bands
-   -------------------------------------------------------------------------- */
-.band {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding: clamp(88px, 11vw, 168px) 0;
-}
-.band--paper {
-  background: var(--paper);
-  color: var(--ink);
-  --ground: var(--paper);
-  --line: var(--ink);
-  --btn-bg: var(--ink);
-  --btn-fg: var(--paper);
-  --slab: var(--violet);
-}
-.band--royal {
-  background: var(--royal);
-  color: var(--paper);
-  --ground: var(--royal);
-  --line: var(--paper);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --slab: var(--night);
-}
-.band--night {
-  background: var(--night);
-  color: var(--paper);
-  --ground: var(--night);
-  --line: var(--paper);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --slab: var(--royal);
-}
-.band--violet {
-  background: var(--violet);
-  color: var(--night);
-  --ground: var(--violet);
-  --line: var(--night);
-  --btn-bg: var(--night);
-  --btn-fg: var(--paper);
-  --slab: var(--royal);
-}
-
-/* Headings arrive once, along the lean. */
-.js [data-rise] {
-  opacity: 0;
-  transform: translate(calc(var(--lean) * -38px), 38px);
-  transition: opacity 0.7s, transform 1s var(--ease-out);
-  transition-delay: calc(var(--d, 0) * 90ms);
-}
-.js [data-rise].is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* --------------------------------------------------------------------------
    Manifesto
    -------------------------------------------------------------------------- */
 .manifesto__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2.2vw, 36px);
-  row-gap: clamp(56px, 8vw, 120px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(48px, 6vw, 88px) clamp(32px, 6vw, 96px);
   align-items: center;
 }
-.manifesto__head {
-  grid-column: 1 / 9;
-}
 .shout {
-  font: 500 clamp(2.5rem, 5.5vw, 5.3rem) / 1.02 var(--serif);
-  letter-spacing: -0.024em;
+  font: 500 var(--fs-title) / 1.08 var(--serif);
+  letter-spacing: -0.02em;
 }
 .shout span {
   display: block;
 }
 .shout span + span {
-  margin-top: 0.14em;
+  margin-top: 0.2em;
   font-style: italic;
-  color: var(--royal);
+}
+/* the gold runs behind the words like a highlighter */
+.shout mark {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  background: var(--gold);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .manifesto__card {
-  position: relative;
-  grid-column: 9 / 13;
   justify-self: center;
-  isolation: isolate;
+  text-align: center;
 }
 .manifesto__card .tcard {
-  --w: clamp(210px, 22vw, 320px);
-  --card-slab: var(--night);
+  --w: clamp(210px, 21vw, 300px);
+  --card-slab: var(--plum);
   margin: 0 auto;
 }
-/* the stage the card stands on: a royal slab that runs off the page */
-.manifesto__card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -17% -60vw -11% -22%;
-  background: var(--royal);
-  transform: skewX(var(--skew));
-}
 .manifesto__card figcaption {
-  max-width: 17em;
-  margin: 2.1rem auto 0;
-  color: var(--paper);
-  font-size: 0.95rem;
+  max-width: 16em;
+  margin: 1.8rem auto 0;
+  font-size: 1rem;
   line-height: 1.4;
-  text-align: center;
 }
 .manifesto__card figcaption b {
   margin-right: 0.3em;
-  font: italic 500 1.12rem var(--serif);
+  font: italic 500 1.15rem var(--serif);
 }
 
 .beats {
-  grid-column: 1 / 13;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 4vw, 64px);
@@ -897,257 +912,241 @@ img {
   position: absolute;
   top: 0;
   left: 0;
-  width: 64px;
-  height: 6px;
-  background: var(--ink);
+  width: 72px;
+  height: 8px;
+  background: var(--gold);
   transform: skewX(var(--skew));
   transform-origin: 0 100%;
 }
 .beats h3 {
-  font: 500 clamp(1.5rem, 2.3vw, 2.05rem) / 1.1 var(--serif);
+  font: 500 clamp(1.5rem, 2.2vw, 1.9rem) / 1.12 var(--serif);
   letter-spacing: -0.012em;
 }
 .beats p {
-  max-width: 27em;
-  margin-top: 0.8rem;
-  font-size: 1.04rem;
+  max-width: 26em;
+  margin-top: 0.7rem;
+  font-size: var(--fs-body);
 }
 
 /* --------------------------------------------------------------------------
    Principles: three lights
    -------------------------------------------------------------------------- */
-.lights::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 64%;
-  width: 120vw;
-  background: #3322b6;
-  transform: skewX(var(--skew));
-  transform-origin: 0 0;
-}
 .lights__row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 5vw, 84px);
-  margin-top: clamp(56px, 7vw, 104px);
+  gap: clamp(28px, 5vw, 80px);
 }
 .light {
-  --card-slab: var(--night);
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3.2vw, 44px);
+  gap: clamp(28px, 3vw, 40px);
 }
 .light .tcard {
-  --w: min(100%, 300px);
-  transform: rotate(calc((var(--i) - 1) * 3.2deg)) translateY(calc((1 - var(--i)) * (1 - var(--i)) * 18px));
+  --w: min(100%, 280px);
+  transform: rotate(calc((var(--i) - 1) * 3deg));
 }
 .light__arcana {
   display: flex;
   align-items: baseline;
-  gap: 0.7em;
-  font-size: 0.8rem;
+  gap: 0.6em;
+  color: var(--note);
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 .light__arcana b {
-  font: italic 500 1.3rem/1 var(--serif);
+  font: italic 500 1.4em/1 var(--serif);
   letter-spacing: 0;
   text-transform: none;
 }
 .light h3 {
-  margin-top: 0.5rem;
-  font: 500 clamp(2.4rem, 4.2vw, 3.9rem) / 1 var(--serif);
-  letter-spacing: -0.024em;
+  margin-top: 0.4rem;
+  font: 500 clamp(2.2rem, 3.6vw, 3.2rem) / 1 var(--serif);
+  letter-spacing: -0.022em;
 }
 .light__line {
-  margin-top: 0.5rem;
-  font: italic 400 clamp(1.2rem, 1.7vw, 1.5rem) / 1.2 var(--serif);
+  margin-top: 0.45rem;
+  font: italic 400 1.4rem/1.2 var(--serif);
 }
 .light__line + p {
-  max-width: 24em;
-  margin-top: 0.9rem;
-  font-size: 1.04rem;
+  max-width: 23em;
+  margin-top: 0.8rem;
+  font-size: var(--fs-body);
 }
 
 /* --------------------------------------------------------------------------
-   Research: the table
+   Research: the draw. A wheel of backs turns, one card comes up out of it,
+   and the direction it stands for is named beside it.
    -------------------------------------------------------------------------- */
-.research::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 74%;
-  width: 120vw;
-  background: #25124f;
-  transform: skewX(var(--skew));
-  transform-origin: 0 0;
+.draw {
+  overflow: clip;
+  padding-bottom: 0;
 }
-.research__head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 72px);
-  align-items: end;
-}
-.research__head .lede {
-  margin: 0 0 0.4rem;
-}
-.research__head .lede b {
-  display: block;
-  margin-top: 0.6em;
-  color: var(--violet);
-}
-
-.tbl {
-  display: grid;
-  grid-template-columns: minmax(230px, 1.45fr) repeat(4, minmax(0, 1fr));
-  margin-top: clamp(48px, 6vw, 88px);
-}
-.tbl__corner,
-.tbl__craft {
-  padding: 0 18px 22px;
-}
-.tbl__craft b {
-  display: block;
-  font: 500 clamp(1.3rem, 1.9vw, 1.7rem) / 1.1 var(--serif);
-  letter-spacing: -0.01em;
-}
-.tbl__craft span {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.9rem;
-  line-height: 1.35;
-  opacity: 0.78;
-}
-.tbl__field,
-.seat-cell {
-  position: relative;
-  min-height: 148px;
-  padding: 22px 18px;
-  border-top: 1px solid rgb(175 130 226 / 0.34);
-}
-.tbl__field {
-  padding-left: 0;
-  padding-right: 28px;
-}
-.tbl__field h3 {
-  font: 500 clamp(1.5rem, 2.3vw, 2.1rem) / 1.05 var(--serif);
-  letter-spacing: -0.014em;
-}
-.tbl__field p {
-  max-width: 19em;
-  margin-top: 0.5rem;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  opacity: 0.78;
-}
-.tbl__craft-name {
-  display: none;
-}
-
-.seat-cell {
+.draw__nav {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  gap: clamp(16px, 3vw, 44px);
+  border-bottom: 3px solid var(--ink);
 }
-/* a seat: an outline where a card may be laid */
-.pew {
-  position: relative;
+.draw__tabs {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 0;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 3vw, 44px);
+  margin-right: auto;
+}
+.draw__tab {
+  position: relative;
+  padding: 14px 0 15px;
   border: 0;
   background: none;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.pew__card {
-  position: relative;
-  flex: none;
-  width: 66px;
-  aspect-ratio: 11 / 15;
-  border-radius: 5px;
-  transition: transform 0.35s var(--ease-back);
-}
-.pew__card img {
-  width: 100%;
-  height: 100%;
-}
-.pew__card::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 5px;
-  background: var(--royal);
-  transform: translate(5px, 5px);
-  transition: transform 0.35s var(--ease-back);
-}
-.pew:hover .pew__card {
-  transform: translate(-3px, -3px) rotate(-3deg);
-}
-.pew:hover .pew__card::after {
-  transform: translate(9px, 9px);
-}
-.pew__text {
-  min-width: 0;
-}
-.pew__title {
-  display: block;
-  font: 500 1.28rem/1.1 var(--serif);
-}
-.pew__note {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.74rem;
-  font-weight: 600;
+  font: 600 var(--fs-label) / 1 var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--violet);
+  white-space: nowrap;
+  cursor: pointer;
 }
-.pew--open .pew__card {
-  border: 1.5px dashed rgb(175 130 226 / 0.6);
+.draw__tab i {
+  margin-right: 0.7em;
+  font: italic 500 1.25em/1 var(--serif);
+  letter-spacing: 0;
+}
+/* the bar under the tab in play fills while its card is up */
+.draw__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 8px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.draw__tab[aria-current="true"]::after {
+  transform: none;
+}
+.draw__tab.is-run::after {
+  animation: draw-run var(--dwell, 5s) linear both;
+}
+@keyframes draw-run {
+  from {
+    transform: scaleX(0);
+  }
+}
+.draw__pause {
+  padding: 14px 0 15px;
+  border: 0;
+  background: none;
+  font: 600 var(--fs-label) / 1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.draw__pause:hover,
+.draw__tab:hover {
+  color: var(--plum);
+}
+
+.draw__floor {
+  position: relative;
   display: grid;
-  place-items: center;
-  color: var(--violet);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  min-height: clamp(500px, 44vw, 640px);
+  padding: clamp(28px, 3vw, 44px) 0 clamp(130px, 12vw, 180px);
 }
-.pew--open .pew__card::after {
-  display: none;
+.draw__count {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
-.pew--open .pew__card svg {
-  width: 14px;
-  height: 14px;
-  opacity: 0.7;
-  transition: transform 0.5s var(--ease-out), opacity 0.2s;
+.draw__count b {
+  margin-right: 0.3em;
+  font: italic 500 2rem/1 var(--serif);
+  letter-spacing: 0;
 }
-.pew--open .pew__text {
+.draw__name {
+  margin-top: 0.6rem;
+  font: 500 clamp(3rem, 7.4vw, 6.6rem) / 0.94 var(--serif);
+  letter-spacing: -0.03em;
+}
+.draw__name span {
+  display: block;
+}
+.draw__arcana {
+  margin: 1.8rem 0 0;
+  font-size: 0.9rem;
+}
+.draw__arcana b {
+  margin-right: 0.6em;
+  font: italic 500 1.25em/1 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the words leave and return with the card */
+.draw__text > * {
+  transition: opacity 0.3s, transform 0.5s var(--ease-out);
+}
+.draw.is-away .draw__text > * {
   opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s, transform 0.3s var(--ease-out);
+  transform: translateX(-26px);
 }
-.pew--open:hover .pew__card,
-.pew--open:focus-visible .pew__card {
-  border-style: solid;
-  border-color: var(--violet);
-  background: rgb(175 130 226 / 0.16);
-  transform: none;
+.draw:not(.is-away) .draw__text > :nth-child(2) {
+  transition-delay: 0.06s;
 }
-.pew--open:hover .pew__card svg,
-.pew--open:focus-visible .pew__card svg {
-  opacity: 1;
-  transform: rotate(90deg) scale(1.3);
+.draw:not(.is-away) .draw__text > :nth-child(3) {
+  transition-delay: 0.12s;
 }
-.pew--open:hover .pew__text,
-.pew--open:focus-visible .pew__text {
-  opacity: 1;
-  transform: none;
+
+.draw__card {
+  --w: clamp(230px, 24vw, 340px);
+  z-index: 1;
+  justify-self: center;
+  cursor: pointer;
+  transform: rotate(5deg);
+  transition: transform 0.75s var(--ease-back);
+}
+/* away: back down into the wheel */
+.draw.is-away .draw__card {
+  transform: translate(-70%, 96%) rotate(-14deg) scale(0.34);
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.8, 0.3);
+}
+
+.draw__wheel {
+  --R: 1600px;
+  --wcw: 92px;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.draw__turn {
+  position: absolute;
+  left: 0;
+  top: calc(var(--R) - var(--wcw) * 0.98);
+  width: 0;
+  height: 0;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.draw__turn.is-snap {
+  transition: none;
+}
+.wcard {
+  position: absolute;
+  left: calc(var(--wcw) / -2);
+  top: calc(var(--R) * -1);
+  width: var(--wcw);
+  transform-origin: 50% var(--R);
+  transform: rotate(calc(var(--k) * var(--step)));
+}
+.wcard img {
+  width: 100%;
+  height: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -1155,54 +1154,39 @@ img {
    -------------------------------------------------------------------------- */
 .deck__grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 96px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 6vw, 96px);
   align-items: start;
-}
-.deck__list {
-  margin-top: clamp(40px, 5vw, 72px);
 }
 .row {
   position: relative;
   isolation: isolate;
-  margin-left: -34px;
-  transition: color 0.25s;
+  border-top: 2px solid var(--violet);
 }
-.row + .row {
-  margin-top: 6px;
+.row:last-child {
+  border-bottom: 2px solid var(--violet);
 }
-/* the plate behind the paper in hand, and its slab */
-.row::before,
-.row::after {
+/* the paper in hand lies on a plum sheet with a gold edge */
+.row::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
-  transform: skewX(-4deg) scaleX(0);
+  inset: -2px 0 -2px 0;
+  background: var(--plum);
+  border-left: 10px solid var(--gold);
+  transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
 }
-.row::before {
-  z-index: -2;
-  background: var(--violet);
-  translate: 10px 10px;
-}
-.row::after {
-  background: var(--ink);
-}
-.row.is-on {
-  color: var(--paper);
-}
-.row.is-on::before,
-.row.is-on::after {
-  transform: skewX(-4deg);
+.row.is-on::before {
+  transform: none;
 }
 .row__head {
   display: grid;
-  grid-template-columns: 4.6rem minmax(0, 1fr);
+  grid-template-columns: 4.4rem minmax(0, 1fr);
   align-items: baseline;
   width: 100%;
-  padding: 22px 40px 20px 34px;
+  padding: 24px 28px 22px 30px;
   border: 0;
   background: none;
   text-align: left;
@@ -1210,44 +1194,34 @@ img {
   -webkit-tap-highlight-color: transparent;
 }
 .row__num {
+  color: var(--sand);
   font: italic 500 1.5rem/1 var(--serif);
-  color: var(--royal);
-  transition: color 0.25s;
-}
-.row.is-on .row__num {
-  color: var(--violet);
 }
 .row__title {
   display: block;
-  font: 500 clamp(2.1rem, 4.1vw, 3.6rem) / 1 var(--serif);
-  letter-spacing: -0.022em;
+  font: 500 clamp(2rem, 3.6vw, 3.1rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
 }
 .row__meta {
   display: block;
-  grid-column: 2;
   margin-top: 0.7rem;
-  font-size: 0.76rem;
+  color: var(--sand);
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 .row__meta i {
   margin: 0 0.7em;
   font-style: normal;
-  opacity: 0.5;
 }
 .row--sealed .row__title {
   font-style: italic;
-  color: transparent;
-  -webkit-text-stroke: 1.4px var(--ink);
-}
-.row--sealed.is-on .row__title {
-  -webkit-text-stroke-color: var(--paper);
 }
 .row__more {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease-out);
+  transition: grid-template-rows 0.5s var(--ease-out);
 }
 .row.is-on .row__more {
   grid-template-rows: 1fr;
@@ -1256,25 +1230,21 @@ img {
   overflow: hidden;
 }
 .row__inner {
-  padding: 2px 56px 30px calc(34px + 4.6rem);
-  --ground: var(--ink);
-  --line: var(--paper);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --slab: var(--royal);
+  padding: 0 36px 30px calc(30px + 4.4rem);
+  --ground: var(--plum);
+  --slab: var(--night);
 }
 .row__sub {
-  font: italic 400 1.28rem/1.3 var(--serif);
+  font: italic 400 1.3rem/1.3 var(--serif);
 }
 .row__by {
   margin-top: 0.3rem;
-  font-size: 0.9rem;
-  opacity: 0.75;
+  font-size: 1rem;
 }
 .row__gist {
-  max-width: 34em;
+  max-width: 33em;
   margin-top: 1rem;
-  font-size: 1.04rem;
+  font-size: var(--fs-body);
 }
 .row__links {
   display: flex;
@@ -1283,117 +1253,92 @@ img {
   margin-top: 1.5rem;
 }
 .row__links .btn {
-  height: 46px;
+  height: 48px;
   padding: 0 26px;
-  --k: 11.5px;
+  --k: 12px;
 }
 
 .deck__stage {
   position: sticky;
   top: calc(var(--bar-h) + 6vh);
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: clamp(12px, 3vw, 48px);
-  color: var(--paper);
-}
-.deck__stage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -12% -60vw -14% -4%;
-  background: var(--night);
-  transform: skewX(var(--skew));
-}
-.deck__stage .tcard {
-  --card-slab: var(--royal);
 }
 .deck__why {
-  width: min(100%, 23em);
-  margin-top: 2.6rem;
+  width: min(100%, 22em);
+  margin-top: 2.4rem;
 }
 .deck__card-name {
-  font-size: 0.78rem;
+  color: var(--sand);
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--violet);
 }
 .deck__card-name b {
   margin-right: 0.5em;
-  font: italic 500 1.25rem/1 var(--serif);
+  font: italic 500 1.4em/1 var(--serif);
   letter-spacing: 0;
   text-transform: none;
 }
 .deck__why-q {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   font: italic 500 1.5rem/1.15 var(--serif);
 }
 .deck__why-a {
   margin-top: 0.5rem;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--fs-body);
 }
 
 /* --------------------------------------------------------------------------
    Readings and The Spread
    -------------------------------------------------------------------------- */
-.notes::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 120vw;
-  background: #a174d8;
-  transform: translateX(12vw) skewX(var(--skew));
-  transform-origin: 0 0;
-}
 .notes__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 7vw, 120px);
+  gap: clamp(40px, 7vw, 110px);
+}
+.note + .note {
+  padding-left: clamp(40px, 7vw, 110px);
+  margin-left: calc(clamp(40px, 7vw, 110px) * -0.5);
+  border-left: 3px solid var(--ink);
 }
 .note .lede {
-  max-width: 28em;
+  max-width: 27em;
 }
 .note__body {
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(32px, 4vw, 52px);
 }
 .note__empty {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 28px;
 }
 .note__empty img {
   flex: none;
-  width: 96px;
+  width: 92px;
   transform: rotate(-7deg);
-  filter: drop-shadow(7px 7px 0 var(--night));
+  filter: drop-shadow(7px 7px 0 var(--plum));
 }
 .note__empty p {
-  font: italic 500 clamp(1.3rem, 1.9vw, 1.65rem) / 1.2 var(--serif);
+  font: italic 500 1.5rem/1.2 var(--serif);
 }
 .note__empty .btn {
   margin-top: 1.1rem;
 }
-.note__list li + li {
-  margin-top: 4px;
-}
 .note__list a {
   display: grid;
-  grid-template-columns: 7.2rem minmax(0, 1fr);
+  grid-template-columns: 7.4rem minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
   padding: 16px 0;
-  border-top: 2px solid var(--night);
+  border-top: 2px solid var(--ink);
 }
 .note__list time {
-  font-size: 0.76rem;
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .note__list b {
@@ -1403,7 +1348,7 @@ img {
 .note__list span {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .note__list a:hover b {
   text-decoration: underline;
@@ -1425,17 +1370,30 @@ img {
   grid-template-columns: minmax(0, 1fr) var(--stage-w);
   background: var(--paper);
   color: var(--ink);
+  --ground: var(--paper);
+  --line: var(--ink);
+  --plate-bg: var(--ink);
+  --plate-fg: var(--paper);
+  --btn-bg: var(--night);
+  --btn-fg: var(--paper);
+  --slab: var(--gold);
 }
 .court__main {
   /* the right padding keeps the cards clear of the stage's leaning edge */
-  padding: clamp(88px, 10vw, 150px) calc(var(--cut) * 0.5 + clamp(20px, 2.2vw, 40px)) clamp(88px, 10vw, 150px) var(--gutter);
+  padding: clamp(84px, 9vw, 136px) calc(var(--cut) * 0.5 + clamp(20px, 2.2vw, 40px)) clamp(84px, 9vw, 136px) var(--gutter);
 }
 .court__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: clamp(16px, 2vw, 30px) clamp(14px, 1.7vw, 26px);
+  grid-template-columns: repeat(auto-fill, minmax(204px, 1fr));
+  gap: clamp(18px, 2vw, 30px) clamp(16px, 1.8vw, 28px);
   max-width: 1120px;
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.court__grid:not(.is-all) .seat--extra {
+  display: none;
+}
+.court__more {
+  margin-top: 2.4rem;
 }
 
 /* One seat in the court: a card that turns over to show who holds it. */
@@ -1460,9 +1418,9 @@ img {
 }
 .seat__slab {
   position: absolute;
-  inset: 0;
+  inset: 1px;
   border-radius: 4.55% / 3.33%;
-  background: var(--royal);
+  background: var(--gold);
   transform: translate3d(0, 0, -2px);
   transition: transform 0.4s var(--ease-back);
 }
@@ -1472,7 +1430,7 @@ img {
 }
 .seat.is-sel {
   z-index: 2;
-  transform: scale(1.055) translate(-3px, -3px);
+  transform: scale(1.05) translate(-3px, -3px);
 }
 .seat__flip {
   position: absolute;
@@ -1505,10 +1463,10 @@ img {
   left: -4%;
   right: -4%;
   top: 60%;
-  padding: 0.62em 0.5em 0.56em;
+  padding: 0.6em 0.5em 0.54em;
   background: var(--paper);
   color: var(--ink);
-  font: 500 clamp(1rem, 9cqw, 1.5rem) / 1.05 var(--serif);
+  font: 500 clamp(1.1rem, 9.6cqw, 1.5rem) / 1.05 var(--serif);
   letter-spacing: -0.01em;
   text-align: center;
   transform: rotate(-5deg);
@@ -1516,12 +1474,12 @@ img {
 }
 .seat--open .seat__label {
   background: var(--night);
-  color: var(--violet);
-  font: 600 clamp(0.62rem, 5cqw, 0.76rem) / 1 var(--sans);
-  letter-spacing: 0.2em;
+  color: var(--sand);
+  font: 600 var(--fs-label) / 1 var(--sans);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   box-shadow: none;
-  border: 1.5px solid var(--violet);
+  border: 2px solid var(--sand);
 }
 
 /* the front: who, where, what, and where to find them */
@@ -1529,64 +1487,58 @@ img {
   display: flex;
   flex-direction: column;
   padding: 8cqw 7.5cqw 7cqw;
-  background: var(--royal);
+  background: var(--plum);
   color: var(--paper);
+  --pl-bg: var(--gold);
+  --pl-fg: var(--night);
   --tag-bg: var(--paper);
   --tag-fg: var(--ink);
-  --pl-bg: var(--paper);
-  --pl-fg: var(--ink);
 }
 .seat[data-tone="violet"] .seat__front {
   background: var(--violet);
-  color: var(--night);
-  --tag-bg: var(--night);
-  --tag-fg: var(--paper);
   --pl-bg: var(--night);
   --pl-fg: var(--paper);
 }
 .seat[data-tone="night"] .seat__front {
   background: var(--night);
-  --tag-bg: var(--violet);
-  --tag-fg: var(--night);
-  --pl-bg: var(--violet);
-  --pl-fg: var(--night);
 }
-.seat[data-tone="paper"] .seat__front,
+.seat[data-tone="sand"] .seat__front {
+  background: var(--sand);
+  color: var(--ink);
+  --pl-bg: var(--night);
+  --pl-fg: var(--paper);
+  --tag-bg: var(--ink);
+  --tag-fg: var(--paper);
+}
 .seat--open .seat__front {
   background: var(--paper);
   color: var(--ink);
-  box-shadow: inset 0 0 0 2.5px var(--ink);
-  --tag-bg: var(--ink);
-  --tag-fg: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
   --pl-bg: var(--ink);
   --pl-fg: var(--paper);
 }
 .seat__arcana {
   align-self: flex-start;
   margin-left: -1.5cqw;
-  padding: 0.66em 1.25em 0.6em;
+  padding: 0.42em 1em 0.36em;
   background: var(--pl-bg);
   color: var(--pl-fg);
-  font: 600 clamp(0.56rem, 4.5cqw, 0.72rem) / 1 var(--sans);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font: italic 500 clamp(0.84rem, 6.6cqw, 1rem) / 1.1 var(--serif);
   white-space: nowrap;
-  clip-path: polygon(0.56em 0, 100% 0, calc(100% - 0.56em) 100%, 0 100%);
+  clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
 }
 .seat__arcana b {
-  margin-right: 0.5em;
-  font: italic 500 1.25em/1 var(--serif);
-  letter-spacing: 0;
-  text-transform: none;
+  margin-right: 0.45em;
+  font-weight: 600;
 }
 .seat__name {
-  margin-top: 8cqw;
-  font: 500 clamp(1.25rem, 12.5cqw, 2rem) / 0.98 var(--serif);
+  margin-top: 7cqw;
+  font: 500 clamp(1.4rem, 12.5cqw, 2rem) / 1 var(--serif);
   letter-spacing: -0.02em;
 }
 .seat__school {
-  margin-top: 0.55em;
-  font-size: clamp(0.74rem, 5.6cqw, 0.92rem);
+  margin-top: 0.5em;
+  font-size: var(--fs-label);
   font-weight: 500;
   line-height: 1.25;
 }
@@ -1597,31 +1549,30 @@ img {
   margin-top: 5cqw;
 }
 .seat__tags span {
-  padding: 0.36em 0.7em 0.32em;
+  padding: 0.3em 0.6em 0.26em;
   background: var(--tag-bg);
   color: var(--tag-fg);
-  font-size: clamp(0.58rem, 4.6cqw, 0.72rem);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .seat__focus {
   margin-top: 4.5cqw;
-  font-size: clamp(0.7rem, 5.3cqw, 0.88rem);
+  font-size: var(--fs-label);
   line-height: 1.3;
 }
 .seat__links {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   margin-top: auto;
 }
 .seat__links a {
   display: grid;
   place-items: center;
-  width: clamp(30px, 15cqw, 40px);
+  width: clamp(34px, 16cqw, 42px);
   aspect-ratio: 1;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  box-shadow: inset 0 0 0 2px currentColor;
   transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-back);
 }
 .seat__links a:hover {
@@ -1635,33 +1586,33 @@ img {
   height: 46%;
 }
 .seat__open {
-  margin-top: 8cqw;
-  font: italic 500 clamp(1.2rem, 11.5cqw, 1.85rem) / 1 var(--serif);
+  margin-top: 7cqw;
+  font: italic 500 clamp(1.4rem, 12cqw, 1.9rem) / 1 var(--serif);
   letter-spacing: -0.015em;
 }
 .seat__says {
-  margin-top: 0.7em;
-  font-size: clamp(0.74rem, 5.6cqw, 0.92rem);
-  line-height: 1.3;
+  margin-top: 0.6em;
+  font-size: var(--fs-label);
+  line-height: 1.35;
 }
 .seat__claim {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0.7em 1.1em 0.64em;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: clamp(0.58rem, 4.6cqw, 0.72rem);
+  padding: 0.7em 1.1em 0.62em;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
-  transition: background 0.2s;
 }
 .seat__claim:hover {
-  background: var(--royal);
+  background: var(--night);
+  color: var(--paper);
 }
 
-/* The stage: a night panel with a leaning edge that stays put while the
+/* The stage: a flat night panel with a leaning edge. It stays put while the
    cards scroll past. */
 .court__stage {
   position: sticky;
@@ -1674,33 +1625,28 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 3vh, 34px);
+  gap: clamp(20px, 3vh, 34px);
   overflow: hidden;
-  isolation: isolate;
-  background: radial-gradient(90% 60% at 56% 42%, #3222ad 0%, var(--night) 70%);
+  background: var(--night);
   color: var(--paper);
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  --plate-bg: var(--gold);
+  --plate-fg: var(--night);
+  --card-slab: var(--gold);
 }
 .court__stars {
-  position: absolute;
-  z-index: -2;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -14px));
-  transition: transform 0.6s var(--ease-out);
+  display: none;
 }
 .tcard--stage {
-  --w: min(calc((100vh - var(--bar-h) - 270px) * 11 / 15), calc(var(--stage-w) * 0.6), 400px);
-  --card-slab: var(--royal);
+  --w: min(calc((100vh - var(--bar-h) - 280px) * 11 / 15), calc(var(--stage-w) * 0.6), 400px);
 }
 .court__label {
-  width: min(100%, 22.5em);
+  width: min(100%, 22em);
   text-align: center;
 }
 .court__plate {
   margin-bottom: 0.9rem;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
 }
 .court__plate b {
   margin-right: 0.55em;
@@ -1714,26 +1660,28 @@ img {
   letter-spacing: 0.24em;
 }
 .court__says {
-  font: italic 400 clamp(1.15rem, 1.7vw, 1.5rem) / 1.25 var(--serif);
+  font: italic 400 1.4rem/1.25 var(--serif);
 }
 .court__holder {
-  margin-top: 0.6rem;
-  font-size: 0.86rem;
+  margin-top: 0.7rem;
+  color: var(--sand);
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--violet);
+  line-height: 1.4;
 }
 .court__holder a {
   color: var(--paper);
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 /* --------------------------------------------------------------------------
    Join
    -------------------------------------------------------------------------- */
+.join {
+  overflow: clip;
+}
 .join__grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1744,23 +1692,23 @@ img {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 3.5vw, 56px);
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: clamp(40px, 5vw, 64px);
 }
 .path h3 {
-  font: 500 clamp(1.5rem, 2.2vw, 2rem) / 1.1 var(--serif);
+  font: 500 clamp(1.5rem, 2.2vw, 1.9rem) / 1.1 var(--serif);
   letter-spacing: -0.012em;
 }
 .path p {
-  max-width: 22em;
+  max-width: 21em;
   margin: 0.7rem 0 1.7rem;
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
 }
 .join__art {
   position: relative;
   isolation: isolate;
   justify-self: center;
-  width: clamp(300px, 40vw, 600px);
-  margin: clamp(-90px, -5vw, -30px) clamp(-120px, -6vw, 0px) clamp(-90px, -5vw, -30px) 0;
+  width: clamp(300px, 38vw, 560px);
+  margin: clamp(-80px, -4.5vw, -30px) clamp(-120px, -6vw, 0px) clamp(-80px, -4.5vw, -30px) 0;
 }
 /* the night the Fool walks out into: a wedge the height of the band */
 .join__art::before {
@@ -1782,8 +1730,6 @@ img {
   mask-image: linear-gradient(to right, #000 94%, transparent),
     linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
   mask-composite: intersect;
-  transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px));
-  transition: transform 0.7s var(--ease-out);
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -1792,7 +1738,7 @@ img {
   right: 14%;
   bottom: 7%;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
 }
 .join__art figcaption b {
   margin-right: 0.6em;
@@ -1811,9 +1757,8 @@ img {
 .foot {
   position: relative;
   overflow: clip;
-  padding: clamp(56px, 7vw, 96px) 0 0;
-  background: var(--abyss);
-  color: var(--paper);
+  padding: clamp(56px, 6vw, 88px) 0 0;
+  border-top: 10px solid var(--gold);
 }
 .foot__grid {
   display: grid;
@@ -1825,9 +1770,9 @@ img {
   display: flex;
   align-items: center;
   gap: 20px;
-  --em-orbit: var(--violet);
-  --em-moon: var(--violet);
-  --em-paper: var(--abyss);
+  --em-orbit: var(--gold);
+  --em-moon: var(--gold);
+  --em-paper: var(--night);
 }
 .foot__brand svg {
   width: 62px;
@@ -1835,14 +1780,14 @@ img {
 }
 .foot__brand b {
   display: block;
-  font: 500 clamp(1.6rem, 2.6vw, 2.3rem) / 1 var(--serif);
+  font: 500 clamp(1.6rem, 2.4vw, 2.1rem) / 1 var(--serif);
   letter-spacing: -0.015em;
 }
 .foot__brand small {
   display: block;
   margin-top: 0.5rem;
-  font: italic 400 1.05rem var(--serif);
-  color: var(--violet);
+  color: var(--sand);
+  font: italic 400 1.1rem var(--serif);
 }
 .foot__links {
   display: flex;
@@ -1854,14 +1799,13 @@ img {
   font-weight: 500;
 }
 .foot__links a:hover {
-  color: var(--violet);
+  color: var(--sand);
 }
 .foot__fine {
   grid-column: 1 / -1;
   padding-top: 22px;
-  border-top: 1px solid rgb(175 130 226 / 0.3);
-  font-size: 0.86rem;
-  opacity: 0.7;
+  border-top: 2px solid var(--plum);
+  font-size: var(--fs-label);
 }
 .foot__giant {
   margin-top: clamp(24px, 4vw, 56px);
@@ -1870,8 +1814,7 @@ img {
   letter-spacing: -0.036em;
   text-align: center;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgb(175 130 226 / 0.5);
+  color: var(--plum);
   user-select: none;
 }
 
@@ -1885,19 +1828,14 @@ img {
   display: grid;
   place-items: center;
   padding: 24px;
-  color: var(--paper);
-  --ground: var(--night);
-  --line: var(--paper);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --slab: var(--royal);
+  background: none;
 }
 .drawn__bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(70% 70% at 40% 50%, rgb(59 43 203 / 0.96) 0%, rgb(28 13 66 / 0.97) 55%, rgb(18 8 48 / 0.98) 100%);
+  background: var(--night);
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.35s;
 }
 .drawn.is-open .drawn__bg {
   opacity: 1;
@@ -1911,8 +1849,7 @@ img {
   max-width: 100%;
 }
 .tcard--drawn {
-  --w: min(calc(78vh * 11 / 15), 40vw, 440px);
-  --card-slab: var(--violet);
+  --w: min(calc(76vh * 11 / 15), 38vw, 420px);
   transform: translateY(-110vh) rotate(-24deg);
   transition: transform 0.95s var(--ease-out);
 }
@@ -1944,31 +1881,31 @@ img {
   transition-delay: 0.3s;
 }
 .drawn__num {
-  font: italic 500 clamp(2rem, 4vw, 3.2rem) / 1 var(--serif);
-  color: var(--violet);
+  color: var(--gold);
+  font: italic 500 clamp(2rem, 3.6vw, 3rem) / 1 var(--serif);
 }
 .drawn__name {
   margin-top: 0.2rem;
-  font: 500 clamp(2.8rem, 6vw, 5.4rem) / 0.95 var(--serif);
-  letter-spacing: -0.028em;
+  font: 500 clamp(2.6rem, 5.4vw, 4.8rem) / 0.96 var(--serif);
+  letter-spacing: -0.026em;
 }
 .drawn__zh {
   margin-top: 0.8rem;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.5em;
 }
 .drawn__says {
-  margin-top: 1.6rem;
-  font: italic 400 clamp(1.3rem, 2.1vw, 1.75rem) / 1.25 var(--serif);
+  margin-top: 1.5rem;
+  font: italic 400 1.6rem/1.25 var(--serif);
 }
 .drawn__holder {
   margin-top: 1rem;
-  font-size: 0.84rem;
+  color: var(--sand);
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--violet);
 }
 .drawn__cta {
   display: flex;
@@ -1981,25 +1918,6 @@ img {
   top: 20px;
   right: 22px;
 }
-.round-btn {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  transition: transform 0.3s var(--ease-back);
-}
-.round-btn:hover {
-  transform: rotate(90deg) scale(1.08);
-}
-.round-btn svg {
-  width: 20px;
-  height: 20px;
-}
 
 /* --------------------------------------------------------------------------
    Menu (small screens)
@@ -2008,17 +1926,13 @@ img {
   display: none;
   padding: 0.78em 1.7em 0.7em;
   border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 600 0.74rem/1 var(--sans);
-  letter-spacing: 0.2em;
+  background: var(--gold);
+  color: var(--night);
+  font: 600 var(--fs-label) / 1 var(--sans);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
   clip-path: polygon(0.61em 0, 100% 0, calc(100% - 0.61em) 100%, 0 100%);
-}
-.bar .menu-btn {
-  background: var(--ink);
-  color: var(--paper);
 }
 .menu {
   position: fixed;
@@ -2028,7 +1942,7 @@ img {
   flex-direction: column;
   justify-content: center;
   padding: 80px var(--gutter) 40px;
-  background: var(--royal);
+  background: var(--plum);
   color: var(--paper);
   clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
   transition: clip-path 0.55s var(--ease-out);
@@ -2051,12 +1965,11 @@ img {
   transition-delay: calc(0.1s + var(--i) * 40ms);
 }
 .menu li:last-child a {
-  margin-top: 0.5em;
-  font: 600 0.84rem/1 var(--sans);
-  letter-spacing: 0.2em;
+  margin-top: 0.6em;
+  color: var(--sand);
+  font: 600 1rem/1 var(--sans);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--violet);
-  filter: brightness(1.5);
 }
 .menu__close {
   position: absolute;
@@ -2083,9 +1996,6 @@ img {
 }
 
 @media (max-width: 960px) {
-  body {
-    font-size: 17px;
-  }
   .hero__nav ul,
   .bar__links,
   .moon {
@@ -2095,24 +2005,13 @@ img {
     display: block;
   }
 
-  .manifesto__head {
-    grid-column: 1 / 13;
-  }
-  .manifesto__card {
-    grid-column: 1 / 13;
-    grid-row: auto;
-  }
-  .manifesto__card::before {
-    inset: -12% -60vw -16% -60vw;
-    transform: skewY(-4deg);
+  .manifesto__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .beats {
     grid-template-columns: 1fr;
   }
 
-  .lights::before {
-    display: none;
-  }
   .lights__row {
     grid-template-columns: 1fr;
     gap: 44px;
@@ -2120,82 +2019,55 @@ img {
   .light {
     flex-direction: row;
     align-items: center;
-    gap: 22px;
+    gap: 24px;
   }
   .light .tcard {
     --w: clamp(120px, 34vw, 200px);
-    transform: rotate(calc((var(--i) - 1) * 3.2deg));
   }
 
-  .research__head {
-    grid-template-columns: 1fr;
-  }
-  .tbl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .tbl__corner,
-  .tbl__craft {
-    display: none;
-  }
-  .tbl__field {
-    grid-column: 1 / -1;
-    min-height: 0;
-    padding: 30px 0 6px;
-  }
-  .seat-cell {
-    min-height: 0;
-    padding: 12px 0;
-    border-top: 0;
-    flex-direction: column;
+  .draw__nav {
     align-items: flex-start;
-    gap: 8px;
   }
-  .tbl__craft-name {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0.7;
+  .draw__floor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 36px;
+    min-height: 0;
   }
-  .pew--open .pew__text {
-    opacity: 0.8;
-    transform: none;
+  .draw__card {
+    --w: min(56vw, 260px);
+    justify-self: start;
+    margin-left: 8px;
   }
-  .pew__card {
-    width: 52px;
+  .draw.is-away .draw__card {
+    transform: translate(10%, 110%) rotate(-14deg) scale(0.4);
   }
 
   .deck__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .deck__stage {
     position: relative;
     top: 0;
-    grid-row: 2;
-    padding: 56px 0 40px;
-  }
-  .deck__stage::before {
-    inset: 0 -60vw;
-    transform: skewY(-3deg);
-  }
-  .row {
-    margin-left: -14px;
+    padding-top: 24px;
   }
   .row__head {
     grid-template-columns: 2.8rem minmax(0, 1fr);
-    padding: 18px 22px 16px 16px;
+    padding: 20px 18px 18px 22px;
   }
   .row__inner {
-    padding: 2px 26px 26px calc(16px + 2.8rem);
+    padding: 0 20px 26px calc(22px + 2.8rem);
   }
 
-  .notes::before {
-    display: none;
-  }
   .notes__grid {
-    grid-template-columns: 1fr;
-    gap: 80px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+  .note + .note {
+    padding: 64px 0 0;
+    margin: 0;
+    border-left: 0;
+    border-top: 3px solid var(--ink);
   }
 
   .court {
@@ -2204,7 +2076,6 @@ img {
   .court__main {
     order: 2;
     padding: 0 0 72px;
-    background: var(--paper);
   }
   .court__main > :not(.court__grid) {
     display: none;
@@ -2222,9 +2093,12 @@ img {
   .court__grid::-webkit-scrollbar {
     display: none;
   }
+  .court__grid:not(.is-all) .seat--extra {
+    display: block;
+  }
   .seat {
     flex: none;
-    width: min(58vw, 250px);
+    width: min(62vw, 260px);
     scroll-snap-align: center;
   }
   .court__stage {
@@ -2238,32 +2112,30 @@ img {
   }
   .court__stage::before {
     content: "People";
+    order: -2;
     align-self: flex-start;
-    padding: 0.74em 1.8em 0.7em;
-    background: var(--violet);
+    margin-bottom: -6px;
+    padding: 0.72em 1.7em 0.66em;
+    background: var(--gold);
     color: var(--night);
-    font: 600 0.76rem/1 var(--sans);
-    letter-spacing: 0.2em;
+    font: 600 var(--fs-label) / 1 var(--sans);
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    clip-path: polygon(0.61em 0, 100% 0, calc(100% - 0.61em) 100%, 0 100%);
+    clip-path: polygon(0.6em 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
   }
   .court__stage::after {
     content: "The Court";
     order: -1;
     align-self: flex-start;
-    font: 500 clamp(2.7rem, 6vw, 5.6rem) / 0.98 var(--serif);
-    letter-spacing: -0.024em;
-  }
-  .court__stage::before {
-    order: -2;
-    margin-bottom: -6px;
+    font: 500 var(--fs-title) / 1.04 var(--serif);
+    letter-spacing: -0.02em;
   }
   .tcard--stage {
     --w: min(60vw, 300px);
   }
 
   .join__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .join__art {
     width: min(100%, 520px);
@@ -2275,14 +2147,14 @@ img {
   }
 
   .foot__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .foot__links {
     justify-content: flex-start;
   }
 
   .drawn__box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 26px;
     text-align: center;
@@ -2290,33 +2162,35 @@ img {
   .tcard--drawn {
     --w: min(calc(44vh * 11 / 15), 62vw);
   }
-  .drawn__cta {
-    justify-content: center;
-  }
   .drawn__says {
     margin-top: 0.9rem;
   }
   .drawn__cta {
+    justify-content: center;
     margin-top: 1.4rem;
   }
 }
 
 @media (max-width: 640px) {
+  /* on a phone the name goes above the ring, not inside it */
   .hero {
-    --cy: 31%;
-    --oy: 47%;
+    --oy: 67%;
+    --cy: 0%;
+  }
+  .hero__center {
+    top: 15%;
+    transform: none;
+    padding: 0 16px;
   }
   .hero__word {
-    font-size: min(16.4vw, 11.5vh);
-    line-height: 0.88;
+    font-size: min(16vw, 10.5vh);
+    line-height: 0.9;
   }
   .hero__word > span {
     display: block;
   }
   .hero__kicker {
-    letter-spacing: 0.16em;
-    padding: 0 20px;
-    margin-bottom: 1em;
+    letter-spacing: 0.12em;
   }
   .hero__cta {
     gap: 16px;
@@ -2324,7 +2198,6 @@ img {
   .hero__cta .btn {
     height: 48px;
     padding: 0 22px;
-    font-size: 0.76rem;
   }
   .hero__hint {
     display: none;
@@ -2333,7 +2206,7 @@ img {
     bottom: 16px;
   }
   .join__paths {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .note__empty {
     align-items: flex-start;

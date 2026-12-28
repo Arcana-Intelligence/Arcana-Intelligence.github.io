@@ -15,7 +15,12 @@ window.ARCANA = {
   },
 
   /* ----------------------------------------------------------------------
-     What we study. `tone` picks the colour of a member's card.
+     What we study. `card` is the Major Arcana card of the work that leads the
+     direction; it is what comes up in the draw. Leave it null and the card
+     stays face down. `tone` picks the colour of a member's card
+     (plum, violet, night or sand).
+
+     TODO(Arcana): the four `card` values are placeholders, not decisions.
      ---------------------------------------------------------------------- */
   fields: [
     {
@@ -23,13 +28,15 @@ window.ARCANA = {
       name: "Multimodal Intelligence",
       short: "Multimodal",
       blurb: "Understanding and generation across image, video and language.",
-      tone: "royal",
+      card: 14,
+      tone: "plum",
     },
     {
       id: "physical",
       name: "Physical Intelligence",
       short: "Physical",
       blurb: "Embodied data, perception, learning, control and physical interaction.",
+      card: 7,
       tone: "violet",
     },
     {
@@ -37,6 +44,7 @@ window.ARCANA = {
       name: "Agentic Intelligence",
       short: "Agentic",
       blurb: "Agents, and the general abilities they rely on.",
+      card: 1,
       tone: "night",
     },
     {
@@ -44,11 +52,12 @@ window.ARCANA = {
       name: "AI for Science",
       short: "Science",
       blurb: "Models as instruments for scientific discovery.",
-      tone: "paper",
+      card: 17,
+      tone: "sand",
     },
   ],
 
-  /* How we go about it. */
+  /* How we go about it. Not shown on the page for now; papers still record it. */
   crafts: [
     { id: "data", name: "Data", blurb: "Build what models learn from." },
     { id: "evaluation", name: "Evaluation", blurb: "Agree on how to measure." },

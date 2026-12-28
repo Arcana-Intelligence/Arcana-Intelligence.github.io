@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -99,12 +99,10 @@
   <div class="hero__center">
     <p class="hero__kicker">A research collective founded by PhD students</p>
     <h1 class="hero__word"><span>Arcana</span> <span>Intelligence</span></h1>
-    <div class="hero__below">
-      <p class="hero__slogan">Unveil the arcana. Reach the impossible.</p>
-      <div class="hero__cta">
-        <button type="button" class="btn btn--solid" data-draw><span>Draw a card</span></button>
-        <a class="btn" href="#join"><span>Join us</span></a>
-      </div>
+    <p class="hero__slogan">Unveil the arcana. Reach the impossible.</p>
+    <div class="hero__cta">
+      <button type="button" class="btn btn--solid" data-draw><span>Draw a card</span></button>
+      <a class="btn" href="#join"><span>Join us</span></a>
     </div>
   </div>
 
@@ -142,7 +140,7 @@
         <p class="plate">Manifesto</p>
         <h2 class="shout">
           <span>Arcana means hidden knowledge.</span>
-          <span>Research is turning the card&nbsp;over.</span>
+          <span>Research is <mark>turning the card&nbsp;over.</mark></span>
         </h2>
       </div>
 
@@ -171,9 +169,9 @@
   <!-- ====================================================================
        Principles: three cards, three lights
        ==================================================================== -->
-  <section class="band band--royal lights" id="principles">
+  <section class="band band--plum lights" id="principles">
     <div class="wrap">
-      <p class="plate plate--paper">Principles</p>
+      <p class="plate">Principles</p>
       <h2 class="title">Three cards, three lights.</h2>
 
       <ol class="lights__row">
@@ -209,25 +207,36 @@
   </section>
 
   <!-- ====================================================================
-       Research: the table. Rows are fields, columns are crafts.
+       Research: the draw. One card comes up for each direction.
        ==================================================================== -->
-  <section class="band band--night research" id="research">
+  <section class="band band--paper draw" id="research">
     <div class="wrap">
-      <div class="research__head">
-        <div>
-          <p class="plate plate--violet">Research</p>
-          <h2 class="title">Four fields, four crafts, sixteen seats.</h2>
+      <p class="plate">Research</p>
+      <h2 class="title">Four directions, one card each.</h2>
+      <p class="lede">Every direction we work in is led by one piece of work, and that work holds a card of the Major Arcana.</p>
+
+      <div class="draw__stage" id="draw">
+        <div class="draw__nav">
+          <ol class="draw__tabs"></ol>
+          <button type="button" class="draw__pause" aria-pressed="false">Pause</button>
         </div>
-        <p class="lede">A field says what we study. A craft says how we go about it. Each paper sits where the two meet, and an empty seat is an invitation. <b id="seat-count"></b></p>
+        <div class="draw__floor">
+          <div class="draw__text">
+            <p class="draw__count"><b>01</b><span>/ 04</span></p>
+            <h3 class="draw__name"></h3>
+            <p class="plate draw__arcana"></p>
+          </div>
+          <div class="tcard draw__card" data-tilt></div>
+        </div>
+        <div class="draw__wheel" aria-hidden="true"><div class="draw__turn"></div></div>
       </div>
-      <div class="tbl" id="table"></div>
     </div>
   </section>
 
   <!-- ====================================================================
        Papers: The Deck
        ==================================================================== -->
-  <section class="band band--paper deck" id="papers">
+  <section class="band band--night deck" id="papers">
     <div class="wrap deck__grid">
       <div class="deck__main">
         <p class="plate">Papers</p>
@@ -249,10 +258,10 @@
   <!-- ====================================================================
        Readings (blog) and The Spread (workshops)
        ==================================================================== -->
-  <section class="band band--violet notes" id="readings">
+  <section class="band band--sand notes" id="readings">
     <div class="wrap notes__grid">
       <article class="note" id="note-readings">
-        <p class="plate plate--night">Blog</p>
+        <p class="plate">Blog</p>
         <h2 class="title">Readings</h2>
         <p class="lede">Notes from small experiments: what we tried, what we found, and how to check it. We also collect good writing from elsewhere.</p>
         <div class="note__body" data-list="readings"
@@ -260,7 +269,7 @@
              data-cta="Suggest a reading"></div>
       </article>
       <article class="note" id="note-spread">
-        <p class="plate plate--night">Workshops</p>
+        <p class="plate">Workshops</p>
         <h2 class="title">The Spread</h2>
         <p class="lede">A spread is several cards read side by side. Ours are workshops and open sessions where people from different labs and companies compare notes.</p>
         <div class="note__body" data-list="spreads"
@@ -279,12 +288,12 @@
       <h2 class="title">The Court</h2>
       <p class="lede">Every member holds one card of the twenty-two. Turn one over. <b id="held-count"></b></p>
       <div class="court__grid" id="court-grid"></div>
+      <p class="court__more" hidden><button type="button" class="btn" id="court-more" aria-expanded="false"><span>Show all open seats</span></button></p>
     </div>
     <aside class="court__stage" id="court-stage" aria-live="polite">
-      <svg class="court__stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sky"/></svg>
       <div class="tcard tcard--stage" data-tilt></div>
       <div class="court__label">
-        <p class="plate plate--violet court__plate">Turn a card over</p>
+        <p class="plate court__plate">Turn a card over</p>
         <p class="court__says">Pick any card. The ones with a name are held; the rest are open seats.</p>
         <p class="court__holder"></p>
       </div>
@@ -294,10 +303,10 @@
   <!-- ====================================================================
        Join: card zero
        ==================================================================== -->
-  <section class="band band--royal join" id="join">
+  <section class="band band--plum join" id="join">
     <div class="wrap join__grid">
       <div class="join__copy">
-        <p class="plate plate--paper">Join</p>
+        <p class="plate">Join</p>
         <h2 class="title">Every journey in the deck begins at zero.</h2>
         <p class="lede">The Fool is card zero: someone about to set out. Find the question you keep coming back to, claim a card, and build around it with us.</p>
         <div class="join__paths">
@@ -316,7 +325,7 @@
       <figure class="join__art">
         <img src="assets/img/art/00-the-fool.webp" width="960" height="1200" loading="lazy" decoding="async"
              alt="The Fool strides off a cliff edge with a bundle on his shoulder, a white dog running beside him.">
-        <figcaption class="plate plate--paper"><b>0</b>The Fool<i lang="zh">愚者</i></figcaption>
+        <figcaption class="plate"><b>0</b>The Fool<i lang="zh">愚者</i></figcaption>
       </figure>
     </div>
   </section>
@@ -387,7 +396,7 @@
 
 <noscript><p class="noscript">The card tables on this page are drawn with JavaScript. The text above works without it.</p></noscript>
 
-<script src="assets/js/data.js?v=4"></script>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

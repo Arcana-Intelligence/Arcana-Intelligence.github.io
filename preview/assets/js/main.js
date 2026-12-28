@@ -8,7 +8,6 @@
   const DECK = D.deck || [];
   const N = DECK.length;
   const FIELDS = D.fields || [];
-  const CRAFTS = D.crafts || [];
   const PAPERS = D.papers || [];
   const PEOPLE = D.people || [];
   const LINKS = D.links || {};
@@ -33,8 +32,7 @@
   };
   const faceSet = (i) => (INLINE ? "" : `${face(i, "sm")} 396w, ${face(i, "md")} 594w, ${face(i)} 880w`);
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
-  const fieldOf = (id) => FIELDS.find((f) => f.id === id) || { name: id, short: id, tone: "royal" };
-  const craftOf = (id) => CRAFTS.find((c) => c.id === id) || { name: id };
+  const fieldOf = (id) => FIELDS.find((f) => f.id === id) || { name: id, short: id, tone: "plum" };
   const holderOf = (i) => PEOPLE.find((p) => p.card === i);
 
   /* ------------------------------------------------------------------------
@@ -249,7 +247,7 @@
         } else {
           // the near cards are drawn large; sharp screens get the full-size art
           img.srcset = faceSet(i);
-          img.sizes = "(max-width: 640px) 36vw, 17vw";
+          img.sizes = "(max-width: 640px) 30vw, 14vw";
           img.src = face(i, "sm");
         }
         c.appendChild(img);
@@ -279,7 +277,8 @@
     const layout = () => {
       const W = hero.clientWidth;
       const H = hero.clientHeight;
-      R = W <= 640 ? Math.min(W * 1.22, H * 0.58) : Math.min(W * 0.5, H * 0.82);
+      // sized so the far arc clears the navigation and the name fits in the opening
+      R = W <= 640 ? Math.min(W * 0.9, H * 0.36) : Math.min(W * 0.4, H * 0.64);
       hero.style.setProperty("--R", R.toFixed(1) + "px");
       hero.style.setProperty("--cw", (R * 0.2856 * 0.9).toFixed(1) + "px");
       place();
@@ -472,45 +471,151 @@
   }
 
   /* ------------------------------------------------------------------------
-     Research: the table of seats
+     Research: the draw. For each direction a card comes up out of the wheel.
      ------------------------------------------------------------------------ */
   let selectPaper = () => {};
-  const tbl = $("#table");
-  if (tbl && FIELDS.length) {
-    let taken = 0;
-    let h =
-      `<div class="tbl__corner"></div>` +
-      CRAFTS.map((c) => `<div class="tbl__craft"><b>${esc(c.name)}</b><span>${esc(c.blurb)}</span></div>`).join("");
-    for (const f of FIELDS) {
-      h += `<div class="tbl__field"><h3>${esc(f.name)}</h3><p>${esc(f.blurb)}</p></div>`;
-      for (const c of CRAFTS) {
-        const here = PAPERS.filter((p) => p.field === f.id && p.craft === c.id);
-        h += `<div class="seat-cell"><span class="tbl__craft-name">${esc(c.name)}</span>`;
-        if (here.length) taken++;
-        for (const p of here) {
-          const open = !!p.title && p.card != null;
-          h +=
-            `<button type="button" class="pew" data-paper="${esc(p.id)}">` +
-            `<span class="pew__card"><img src="${open ? face(p.card, "sm") : BACK}" alt=""></span>` +
-            `<span class="pew__text"><span class="pew__title">${open ? esc(p.title) : "Face down"}</span>` +
-            `<span class="pew__note">${open ? esc(DECK[p.card].n + " " + DECK[p.card].en) : "To be dealt"}</span></span></button>`;
-        }
-        if (!here.length) {
-          h +=
-            `<a class="pew pew--open" href="#join" aria-label="Open seat: ${esc(f.name)}, ${esc(c.name)}">` +
-            `<span class="pew__card">${STAR}</span>` +
-            `<span class="pew__text"><span class="pew__note">Open seat</span></span></a>`;
-        }
-        h += `</div>`;
+  const draw = $("#draw");
+  if (draw && FIELDS.length && N) {
+    const band = draw.closest(".draw");
+    const tabsEl = $(".draw__tabs", draw);
+    const pause = $(".draw__pause", draw);
+    const card = $(".draw__card", draw);
+    const countEl = $(".draw__count b", draw);
+    const totalEl = $(".draw__count span", draw);
+    const nameEl = $(".draw__name", draw);
+    const arcanaEl = $(".draw__arcana", draw);
+    const turn = $(".draw__turn", draw);
+    const DWELL = 5200;
+    const two = (n) => String(n).padStart(2, "0");
+    draw.style.setProperty("--dwell", DWELL + "ms");
+    totalEl.textContent = "/ " + two(FIELDS.length);
+
+    tabsEl.innerHTML = FIELDS.map(
+      (f, k) => `<li><button type="button" class="draw__tab" data-go="${k}"><i>${two(k + 1)}</i>${esc(f.short)}</button></li>`
+    ).join("");
+    const tabs = $$(".draw__tab", draw);
+
+    // The wheel: a fan of identical backs on a very large circle. Because the
+    // backs are all alike, it can turn a few places and snap back unseen.
+    const HALF = 34;
+    let stepDeg = 2;
+    let w = "";
+    for (let k = -HALF; k <= HALF; k++) w += `<div class="wcard" style="--k:${k}"><img src="${BACK}" alt=""></div>`;
+    turn.innerHTML = w;
+    const layout = () => {
+      const W = band.clientWidth;
+      if (!W) return;
+      const wcw = clamp(W * 0.074, 64, 112);
+      const R = Math.max(W * 1.2, 1000);
+      stepDeg = ((wcw * 0.6) / R) * (180 / Math.PI);
+      draw.style.setProperty("--wcw", wcw.toFixed(1) + "px");
+      draw.style.setProperty("--R", R.toFixed(0) + "px");
+      draw.style.setProperty("--step", stepDeg.toFixed(4) + "deg");
+    };
+    layout();
+    window.addEventListener("resize", layout);
+
+    const hasCard = (f) => f.card != null && !!DECK[f.card];
+    const fill = (n) => {
+      const f = FIELDS[n];
+      const words = f.name.split(" ");
+      const last = words.pop();
+      countEl.textContent = two(n + 1);
+      nameEl.innerHTML = (words.length ? `<span>${esc(words.join(" "))}</span>` : "") + `<span>${esc(last)}</span>`;
+      if (hasCard(f)) {
+        setCard(card, f.card);
+        arcanaEl.innerHTML = `<b>${esc(DECK[f.card].n)}</b>${esc(DECK[f.card].en)}`;
+      } else {
+        arcanaEl.textContent = "Card to be drawn";
       }
-    }
-    tbl.innerHTML = h;
-    const count = $("#seat-count");
-    if (count) count.textContent = `${taken} of ${FIELDS.length * CRAFTS.length} are taken.`;
-    tbl.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-paper]");
-      if (b) selectPaper(b.dataset.paper, true);
+    };
+
+    let cur = -1;
+    let ticket = 0;
+    let timer = 0;
+    let playing = !reduced;
+    let inView = false;
+    let held = false;
+
+    const schedule = () => {
+      clearTimeout(timer);
+      tabs.forEach((t) => t.classList.remove("is-run"));
+      if (!playing || !inView || held || document.hidden || cur < 0 || FIELDS.length < 2) return;
+      const tab = tabs[cur];
+      void tab.offsetWidth; // restart the bar
+      tab.classList.add("is-run");
+      timer = setTimeout(() => go((cur + 1) % FIELDS.length), DWELL);
+    };
+
+    const go = (n) => {
+      if (n === cur) return schedule();
+      const mine = ++ticket;
+      const first = cur < 0;
+      clearTimeout(timer);
+      cur = n;
+      tabs.forEach((t, k) => {
+        t.classList.remove("is-run");
+        if (k === n) t.setAttribute("aria-current", "true");
+        else t.removeAttribute("aria-current");
+      });
+      const up = () => {
+        if (mine !== ticket) return;
+        fill(n);
+        band.classList.remove("is-away");
+        setTimeout(() => mine === ticket && card.classList.toggle("is-up", hasCard(FIELDS[n])), reduced ? 0 : 240);
+        schedule();
+      };
+      if (reduced) return up();
+      // the card goes back down, the wheel turns, the next one comes up
+      band.classList.add("is-away");
+      card.classList.remove("is-up");
+      turn.style.setProperty("--turn", (-7 * stepDeg).toFixed(3) + "deg");
+      setTimeout(() => {
+        turn.classList.add("is-snap");
+        turn.style.setProperty("--turn", "0deg");
+        void turn.offsetWidth;
+        turn.classList.remove("is-snap");
+      }, 1150);
+      setTimeout(up, first ? 500 : 640);
+    };
+
+    tabs.forEach((t, k) => t.addEventListener("click", () => go(k)));
+    card.addEventListener("click", () => {
+      const f = FIELDS[cur];
+      if (f && hasCard(f)) openDrawn(f.card);
     });
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
+      held = true;
+      schedule();
+    });
+    card.addEventListener("pointerleave", () => {
+      held = false;
+      schedule();
+    });
+    if (reduced) pause.hidden = true;
+    pause.addEventListener("click", () => {
+      playing = !playing;
+      pause.textContent = playing ? "Pause" : "Play";
+      pause.setAttribute("aria-pressed", String(!playing));
+      schedule();
+    });
+    document.addEventListener("visibilitychange", schedule);
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      inView = true;
+      go(0);
+    } else {
+      band.classList.add("is-away");
+      new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView && cur < 0) go(0);
+          else schedule();
+        },
+        { threshold: 0.3 }
+      ).observe(draw);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -527,7 +632,6 @@
     deckList.innerHTML = PAPERS.map((p) => {
       const open = !!p.title && p.card != null;
       const f = fieldOf(p.field);
-      const c = craftOf(p.craft);
       const more = open
         ? (p.subtitle ? `<p class="row__sub">${esc(p.subtitle)}</p>` : "") +
           (p.authors ? `<p class="row__by">${esc(p.authors)}</p>` : "") +
@@ -546,7 +650,7 @@
         `<button type="button" class="row__head" aria-expanded="false">` +
         `<span class="row__num">${open ? esc(DECK[p.card].n) : "—"}</span>` +
         `<span><span class="row__title">${open ? esc(p.title) : "Face down"}</span>` +
-        `<span class="row__meta">${esc(f.short)}<i>/</i>${esc(c.name)}<i>/</i>${open ? esc(p.year || "") : "To be dealt"}</span></span>` +
+        `<span class="row__meta">${esc(f.name)}<i>/</i>${open ? esc(p.year || "") : "To be dealt"}</span></span>` +
         `</button><div class="row__more"><div><div class="row__inner">${more}</div></div></div></li>`
       );
     }).join("");
@@ -630,6 +734,8 @@
     const entries = held.map((p) => ({ card: p.card, p }));
     for (let i = 0; i < N; i++) if (!held.some((p) => p.card === i)) entries.push({ card: i, p: null });
 
+    const OPEN_SHOWN = 5; // open seats shown before "Show all"
+    let openSeen = 0;
     courtGrid.innerHTML = entries
       .map(({ card: i, p }) => {
         const c = DECK[i];
@@ -663,8 +769,9 @@
         }
         const tone = p ? fieldOf((p.fields || [])[0]).tone : "paper";
         const label = p ? esc(p.name) : "Open seat";
+        if (!p) openSeen++;
         return (
-          `<div class="seat${p ? "" : " seat--open"}" role="button" tabindex="0" data-n="${i}" data-tone="${esc(tone)}" ` +
+          `<div class="seat${p ? "" : " seat--open"}${!p && openSeen > OPEN_SHOWN ? " seat--extra" : ""}" role="button" tabindex="0" data-n="${i}" data-tone="${esc(tone)}" ` +
           `aria-label="${p ? esc(p.name) + ", turn the card over" : "Open seat, turn the card over"}">` +
           `<div class="seat__tilt"><i class="seat__slab"></i><div class="seat__flip">` +
           `<div class="seat__face seat__back"><img src="${BACK}" alt="" draggable="false"><span class="seat__label">${label}</span></div>` +
@@ -675,12 +782,27 @@
       .join("");
 
     const seats = $$(".seat", courtGrid);
+    const more = $("#court-more");
+    const extra = seats.filter((s) => s.classList.contains("seat--extra")).length;
+    const showAll = (on) => {
+      courtGrid.classList.toggle("is-all", on);
+      if (more) {
+        more.setAttribute("aria-expanded", String(on));
+        $("span", more).textContent = on ? "Show fewer" : `Show all ${N - held.length} open seats`;
+      }
+    };
+    if (more && extra) {
+      more.parentElement.hidden = false;
+      showAll(false);
+      more.addEventListener("click", () => showAll(!courtGrid.classList.contains("is-all")));
+    }
     const count = $("#held-count");
     if (count) count.textContent = `${held.length} of ${N} are held.`;
 
     selectSeat = (i, scroll, from) => {
       const seat = from || seats.find((s) => Number(s.dataset.n) === i);
       if (!seat) return;
+      if (seat.classList.contains("seat--extra")) showAll(true);
       const c = DECK[i];
       const p = entries[seats.indexOf(seat)].p;
       seats.forEach((s) => s.classList.toggle("is-sel", s === seat));
